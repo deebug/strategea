@@ -144,7 +144,7 @@
     <div class="card"><h3 data-i18n="k4t"></h3><p data-i18n="k4d"></p></div>
   </div>
 
-  <p class="updated"><span data-i18n="updated"></span> 03/10/2026</p>
+  <p class="updated"><span data-i18n="updated"></span> 28/11/2026</p>
 
   <footer>
     <span>DiveDrop &bull; DIEP CLOUD BV, Pannenhuisstraat 9, 8900 Ieper &bull; BTW / VAT: BE 1038.498.133</span>
@@ -224,6 +224,15 @@ const GROUPS = [
          fr:"Confirmé sur de vrais fichiers G1 et X50i, dont un avec la pression du bloc. Aucun fichier G2 ne nous est encore passé entre les mains, mais il écrit le même format. Depuis que Garmin a coupé sa connexion SSI, exporter le FIT est la seule sortie de l'app Garmin, et c'est la brèche que ceci comble.",
          nl:"Bevestigd op echte G1- en X50i-bestanden, één ervan met tankdruk. Een G2-bestand hebben we nog niet gezien, maar dat schrijft hetzelfde formaat. Sinds Garmin zijn eigen SSI-koppeling uitzette is het FIT-bestand exporteren de enige uitweg uit de Garmin-app, en precies dat gat vult dit."}},
 
+  {icon:"round", dev:"Garmin Fenix", tested:"Fenix 8", s:"ok",
+   f:{profile:'y',temp:'y',pressure:'u',gps:'y',weight:'n',rating:'n'},
+   route:{en:"Same route through Garmin Connect.",
+          fr:"Même chemin via Garmin Connect.",
+          nl:"Zelfde weg via Garmin Connect."},
+   note:{en:"Confirmed on a real Fenix 8 scuba dive that a diver sent in. It writes the same dive format as the Descent watches: profile, temperature and the surface position all come across. No Fenix file with tank pressure has reached us yet.",
+         fr:"Confirmé sur une vraie plongée en scaphandre au Fenix 8, envoyée par un plongeur. Il écrit le même format de plongée que les montres Descent : profil, température et position en surface passent tous. Aucun fichier Fenix avec la pression du bloc ne nous est encore parvenu.",
+         nl:"Bevestigd op een echte scubaduik met een Fenix 8, ingestuurd door een duiker. Hij schrijft hetzelfde duikformaat als de Descent-horloges: profiel, temperatuur en de positie aan de oppervlakte komen allemaal mee. Een Fenix-bestand met tankdruk hebben we nog niet gezien."}},
+
   {icon:"round", dev:"Suunto", tested:"Ocean, Vertical 2", s:"ok",
    f:{profile:'y',temp:'y',pressure:'u',gps:'n',weight:'n',rating:'n'},
    route:{en:"Suunto app › the dive › export, which gives a .fit file.",
@@ -261,7 +270,7 @@ const T = {
   rule_h:"One rule decides it", rule_p:"DiveDrop never talks to your dive computer. It reads the file your computer's own app already gives you. So the question is not which brand you own, but whether anything in your setup can hand you one of these files. If it can, you are in.",
   fmt_zip:"Oceanic+ export (zip)",
   matrix_h:"What actually arrives, per source",
-  matrix_lead:"Built from real imports, not from spec sheets. Every green square below is something we have watched come out of a real file off that device: 69 files so far, covering seven Garmin models, nine Shearwater exports, Oceanic+ from four different watches, two Suunto watches, MacDive, Diving Log and a rebreather. Amber squares are honest gaps.",
+  matrix_lead:"Built from real imports, not from spec sheets. Every green square below is something we have watched come out of a real file off that device: 70 files so far, covering eight Garmin models, nine Shearwater exports, Oceanic+ from four different watches, two Suunto watches, MacDive, Diving Log and a rebreather. Amber squares are honest gaps.",
   lg_ok:"Confirmed with real dives", lg_maybe:"Should work, not confirmed yet", lg_via:"Goes through Subsurface first",
   g_uddf:"Anything that exports UDDF", g_uddf_n:"The open dive-log format. Most desktop logbooks and cloud apps can write it, which makes it the widest way in.",
   g_fit:"Garmin and Suunto FIT files", g_fit_n:"The activity format Garmin invented and Suunto also writes. DiveDrop decodes the dive messages inside it: depth samples, temperature, gas and alarms.",
@@ -285,7 +294,7 @@ const T = {
   rule_h:"Une seule règle décide", rule_p:"DiveDrop ne dialogue jamais avec votre ordinateur de plongée. Il lit le fichier que l'app de votre ordinateur vous donne déjà. La question n'est donc pas quelle marque vous possédez, mais si quelque chose dans votre équipement peut vous remettre un de ces fichiers. Si oui, c'est bon.",
   fmt_zip:"Export Oceanic+ (zip)",
   matrix_h:"Ce qui arrive vraiment, par source",
-  matrix_lead:"Construit à partir d'imports réels, pas de fiches techniques. Chaque case verte ci-dessous, nous l'avons vue sortir d'un vrai fichier de cet appareil : 69 fichiers à ce jour, couvrant sept modèles Garmin, neuf exports Shearwater, Oceanic+ depuis quatre montres différentes, deux montres Suunto, MacDive, Diving Log et un recycleur. Les cases orange sont des trous assumés.",
+  matrix_lead:"Construit à partir d'imports réels, pas de fiches techniques. Chaque case verte ci-dessous, nous l'avons vue sortir d'un vrai fichier de cet appareil : 70 fichiers à ce jour, couvrant huit modèles Garmin, neuf exports Shearwater, Oceanic+ depuis quatre montres différentes, deux montres Suunto, MacDive, Diving Log et un recycleur. Les cases orange sont des trous assumés.",
   lg_ok:"Confirmé avec de vraies plongées", lg_maybe:"Devrait marcher, pas encore confirmé", lg_via:"Passe d'abord par Subsurface",
   g_uddf:"Tout ce qui exporte en UDDF", g_uddf_n:"Le format ouvert de carnet de plongée. La plupart des logiciels et apps cloud savent l'écrire, ce qui en fait la voie la plus large.",
   g_fit:"Fichiers FIT Garmin et Suunto", g_fit_n:"Le format d'activité inventé par Garmin, que Suunto écrit aussi. DiveDrop décode les messages de plongée à l'intérieur : échantillons de profondeur, température, gaz et alarmes.",
@@ -309,7 +318,7 @@ const T = {
   rule_h:"Eén regel beslist", rule_p:"DiveDrop praat nooit met je duikcomputer. Hij leest het bestand dat de app van je computer je al geeft. De vraag is dus niet welk merk je hebt, maar of iets in je uitrusting je zo'n bestand kan aanreiken. Kan dat, dan zit je goed.",
   fmt_zip:"Oceanic+-export (zip)",
   matrix_h:"Wat er echt aankomt, per bron",
-  matrix_lead:"Gebouwd op echte imports, niet op productfiches. Elk groen vakje hieronder hebben we uit een echt bestand van dat toestel zien komen: 69 bestanden tot nu toe, van zeven Garmin-modellen, negen Shearwater-exports, Oceanic+ van vier verschillende horloges, twee Suunto-horloges, MacDive, Diving Log en een rebreather. Oranje vakjes zijn eerlijke gaten.",
+  matrix_lead:"Gebouwd op echte imports, niet op productfiches. Elk groen vakje hieronder hebben we uit een echt bestand van dat toestel zien komen: 70 bestanden tot nu toe, van acht Garmin-modellen, negen Shearwater-exports, Oceanic+ van vier verschillende horloges, twee Suunto-horloges, MacDive, Diving Log en een rebreather. Oranje vakjes zijn eerlijke gaten.",
   lg_ok:"Bevestigd met echte duiken", lg_maybe:"Zou moeten werken, nog niet bevestigd", lg_via:"Gaat eerst door Subsurface",
   g_uddf:"Alles wat UDDF exporteert", g_uddf_n:"Het open duiklogformaat. De meeste desktoplogboeken en cloud-apps kunnen het schrijven, en dat maakt het de breedste weg naar binnen.",
   g_fit:"Garmin- en Suunto-FIT-bestanden", g_fit_n:"Het activiteitenformaat dat Garmin bedacht en dat Suunto ook schrijft. DiveDrop decodeert de duikberichten erin: dieptesamples, temperatuur, gas en alarmen.",

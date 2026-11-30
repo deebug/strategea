@@ -221,13 +221,22 @@ export default async (req: Request) => {
   // SSI asks partners to keep a copy and match against it rather than search per dive; Netlify's CDN
   // keeps this answer for a day, so SSI sees about one full read per day.
   if (route === "sites" && req.method === "GET") {
+    // Pages are fetched four at a time: one after the other took ~16 s on a cold cache (after every
+    // deploy), longer than the apps were willing to wait.
+    type Site = { id: number; name: string; lat: number; lon: number; iso3?: string }
     const rows: unknown[] = []
-    for (let offset = 0; offset < 100_000; offset += 1000) {
-      const r = await callSSI(e, "POST", "divesites/search", { limit: 1000, offset })
-      if (!r.ok) return r
-      const page = ((await r.json()) as { divesites?: Array<{ id: number; name: string; lat: number; lon: number; iso3?: string }> }).divesites ?? []
-      for (const d of page) if (Number.isFinite(d.id) && Number.isFinite(d.lat) && Number.isFinite(d.lon)) rows.push([d.id, unescape(String(d.name ?? "")), d.lat, d.lon, d.iso3 ?? ""])
-      if (page.length < 1000) break
+    const PAGE = 1000, PARALLEL = 4
+    let done = false
+    for (let offset = 0; !done && offset < 100_000; offset += PAGE * PARALLEL) {
+      const offsets = Array.from({ length: PARALLEL }, (_, i) => offset + i * PAGE)
+      const answers = await Promise.all(offsets.map((o) => callSSI(e, "POST", "divesites/search", { limit: PAGE, offset: o })))
+      for (const r of answers) {
+        if (!r.ok) return r
+        if (done) continue
+        const page = ((await r.json()) as { divesites?: Site[] }).divesites ?? []
+        for (const d of page) if (Number.isFinite(d.id) && Number.isFinite(d.lat) && Number.isFinite(d.lon)) rows.push([d.id, unescape(String(d.name ?? "")), d.lat, d.lon, d.iso3 ?? ""])
+        if (page.length < PAGE) done = true
+      }
     }
     return Response.json({ generated: new Date().toISOString(), count: rows.length, sites: rows }, {
       headers: {

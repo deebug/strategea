@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garmin Descent to SSI logbook – DiveDrop | Strategea</title>
+<meta name="description" content="Garmin switched off its own SSI connection. Export the FIT file from Garmin Connect and DiveDrop adds the missing dives to your MySSI logbook, depth profile included. Descent Mk, G1, X50i and Fenix 8.">
+<meta property="og:title" content="Garmin Descent dives into your SSI logbook">
+<meta property="og:description" content="Export the FIT file from Garmin Connect, share it with DiveDrop, and the missing dives reach your MySSI logbook.">
+<link rel="canonical" href="https://divedrop.app/garmin/">
+<meta property="og:url" content="https://divedrop.app/garmin/">
+<meta property="og:image" content="https://divedrop.app/img/icon.png">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Outfit:wght@300;400;600;800&display=swap">
+<style>
+  :root{
+    --bg-color:#f9f9fb;--text-primary:#111827;--text-secondary:#4b5563;--muted:#9099a8;
+    --accent-1:#54b3d6;--accent-2:#2a5a8a;--card-bg:#fff;
+    --ok:#0f7b4f;--ok-bg:#e6f5ee;--maybe:#8a5a12;--maybe-bg:#fdf2e0;--via:#2a5a8a;--via-bg:#e9f0f7;
+    --line:rgba(17,24,39,.08);--shadow:0 10px 30px -8px rgba(17,24,39,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Outfit','Montserrat',sans-serif;background:var(--bg-color);color:var(--text-primary);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--accent-2)}
+  .wrap{max-width:1000px;margin:0 auto;padding:4rem 1.25rem 3rem}
+  .lang-toggle{position:absolute;top:2rem;right:2rem;display:flex;background:var(--card-bg);border-radius:50px;box-shadow:0 4px 6px -1px rgba(0,0,0,.05);padding:.25rem;z-index:10}
+  .lang-toggle button{background:transparent;border:0;padding:.5rem 1rem;font-family:inherit;font-weight:600;font-size:.9rem;color:var(--text-secondary);border-radius:50px;cursor:pointer;transition:all .3s}
+  .lang-toggle button.active{background:var(--text-primary);color:#fff}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:600;color:var(--text-secondary);font-size:.9rem;text-decoration:none;margin-bottom:2.5rem}
+  .brand img{height:30px}
+
+  .crumb{font-size:.88rem;color:var(--muted);margin-bottom:.9rem}
+  .crumb a{color:var(--text-secondary);text-decoration:none;font-weight:500}
+  .crumb a:hover{color:var(--accent-2);text-decoration:underline}
+  h1{font-size:2.7rem;font-weight:800;letter-spacing:-.025em;line-height:1.06;margin-bottom:.9rem;text-wrap:balance;max-width:22ch}
+  .tag{font-size:1.15rem;color:var(--text-secondary);font-weight:300;max-width:60ch;line-height:1.55;margin-bottom:1.4rem}
+  .via{font-size:.85rem;color:var(--muted);margin-bottom:1rem}
+  .trial{margin-top:.8rem;font-size:.92rem;font-weight:500;color:var(--text-secondary)}
+
+  .stores{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+  .store{display:inline-flex;align-items:center;gap:.7rem;background:var(--text-primary);color:#fff;text-decoration:none;padding:.7rem 1.25rem;border-radius:14px;transition:transform .3s,box-shadow .3s}
+  .store:hover{transform:translateY(-2px);box-shadow:0 10px 25px -5px rgba(0,0,0,.25)}
+  .store svg{width:22px;height:22px;flex:none;fill:currentColor}
+  .store b{display:block;font-size:1rem;font-weight:700;line-height:1.15}
+  .store small{display:block;font-size:.7rem;font-weight:400;opacity:.75;letter-spacing:.02em}
+
+  h2.sec{font-size:1.45rem;font-weight:700;margin:3.25rem 0 1rem;letter-spacing:-.01em}
+  .lead{color:var(--text-secondary);line-height:1.6;max-width:68ch;margin:-.4rem 0 1.4rem}
+
+  .flow{background:var(--card-bg);border-radius:24px;padding:2rem 1.9rem 1.6rem;box-shadow:0 10px 30px -5px rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.02)}
+  .flow ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;margin:0;padding:0}
+  .flow li{position:relative}
+  .flow li:not(:last-child)::after{content:"";position:absolute;top:17px;left:46px;right:calc(-1.6rem + 8px);height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent-1),rgba(84,179,214,.25))}
+  .flow .n{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#fff;font-weight:700;font-size:.95rem;margin-bottom:.9rem;position:relative;z-index:1}
+  .flow h3{font-size:1.05rem;font-weight:600;margin-bottom:.4rem}
+  .flow li p{color:var(--text-secondary);font-size:.92rem;line-height:1.55}
+  .flow .note{display:flex;gap:.7rem;align-items:flex-start;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--text-secondary);font-size:.92rem;line-height:1.55}
+  .flow .note svg{width:20px;height:20px;flex:none;margin-top:.1rem;fill:none;stroke:var(--accent-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .flow .note b{color:var(--text-primary);font-weight:600}
+
+  .aside{margin-top:1.1rem;background:var(--via-bg);border-radius:18px;padding:1.2rem 1.4rem;color:var(--text-secondary);line-height:1.6}
+  .aside h3{font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:.3rem}
+  .aside p{max-width:70ch}
+
+  .pill{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .8rem;border-radius:50px;font-size:.79rem;font-weight:600;white-space:nowrap;line-height:1.35}
+  .pill.ok{background:var(--ok-bg);color:var(--ok)}
+  .pill.via{background:var(--via-bg);color:var(--via)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.1rem}
+  .dev{container-type:inline-size;background:var(--card-bg);border-radius:22px;padding:1.4rem 1.5rem;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;gap:.85rem;min-width:0}
+  .dev h3{font-size:1.05rem;font-weight:700;line-height:1.25}
+  .dev header.dh{display:flex;justify-content:flex-start;align-items:flex-start;gap:.8rem}
+  .dt{display:grid;gap:.4rem;justify-items:start;min-width:0}
+  .dicon{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(84,179,214,.12)}
+  .dicon.via{background:rgba(17,24,39,.05)}
+  .dicon svg{width:24px;height:24px;fill:none;stroke:var(--accent-2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .dicon.via svg{stroke:var(--text-secondary)}
+  @container (max-width:380px){.dev .fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .mods{display:grid;gap:.45rem;margin-top:-.25rem}
+  .mods .sw{color:var(--muted);font-size:.86rem;line-height:1.45}
+  .mrow{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem}
+  .mlab{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-right:.25rem}
+  .mchip{font-size:.8rem;line-height:1.3;padding:.18rem .55rem;border-radius:50px;white-space:nowrap}
+  .mchip.t{background:var(--ok-bg);color:var(--ok);font-weight:600}
+  .mchip.e{border:1px dashed rgba(17,24,39,.22);color:var(--text-secondary)}
+  .route{color:var(--text-secondary);font-size:.92rem;line-height:1.55}
+  .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;border-top:1px solid var(--line);padding-top:.85rem}
+  .f{display:flex;align-items:center;gap:.4rem;min-width:0;font-size:.82rem;color:var(--text-secondary);line-height:1.3}
+  .f i{width:17px;height:17px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:.68rem;font-weight:800;font-style:normal}
+  .f.y i{background:var(--ok-bg);color:var(--ok)}
+  .f.y{color:var(--text-primary);font-weight:500}
+  .f.n i{background:#eef0f3;color:var(--muted)}
+  .f.n{color:var(--muted)}
+  .f.u i{background:var(--maybe-bg);color:var(--maybe)}
+  .dev .note{font-size:.88rem;color:var(--text-secondary);line-height:1.55;border-left:3px solid var(--line);padding-left:.8rem}
+
+  .rev{margin:1.6rem 0 0;background:var(--card-bg);border-radius:22px;padding:1.6rem 1.7rem;border:1px solid rgba(0,0,0,.03);box-shadow:0 10px 30px -8px rgba(0,0,0,.06);max-width:40rem}
+  .rev blockquote{margin:0;font-size:1.15rem;font-weight:300;line-height:1.55;color:var(--text-primary);text-wrap:pretty}
+  .rev figcaption{margin-top:.9rem;display:flex;align-items:center;gap:.45rem;font-size:.85rem;font-weight:500;color:var(--muted)}
+  .rev figcaption svg{width:15px;height:15px;fill:currentColor}
+
+  .faq details{background:var(--card-bg);border-radius:16px;padding:1rem 1.25rem;margin-bottom:.6rem;border:1px solid rgba(0,0,0,.03)}
+  .faq summary{cursor:pointer;font-weight:600}
+  .faq p{color:var(--text-secondary);margin-top:.5rem;line-height:1.6}
+
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.1rem}
+  .card{background:var(--card-bg);border-radius:22px;padding:1.6rem;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .card h3{font-size:1.02rem;font-weight:700;margin-bottom:.5rem}
+  .card p{color:var(--text-secondary);line-height:1.6}
+  .card .go{display:inline-block;margin-top:.8rem;font-weight:600}
+  .others{margin-top:1.6rem;color:var(--text-secondary);line-height:1.8}
+  .others a{font-weight:500}
+  footer{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line);color:var(--text-secondary);font-size:.85rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+  @media (max-width:760px){h1{font-size:2.1rem}.lang-toggle{top:1rem;right:1rem}.wrap{padding-top:5rem}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .flow{padding:1.6rem 1.3rem 1.3rem}.flow ol{grid-template-columns:1fr;gap:1.4rem}.flow li{padding-left:52px}.flow .n{position:absolute;left:0;top:0;margin:0}
+    .flow li:not(:last-child)::after{top:42px;left:16px;right:auto;bottom:calc(-1.4rem + 6px);width:2px;height:auto;background:linear-gradient(180deg,var(--accent-1),rgba(84,179,214,.25))}}
+</style>
+</head>
+<body>
+<div class="lang-toggle" aria-label="Language">
+  <button data-lang="en">EN</button><button data-lang="fr">FR</button><button data-lang="nl">NL</button>
+</div>
+<script src="../nav.js"></script>
+<main class="wrap">
+  <a class="brand" href="../"><img src="../img/strategea.svg" alt="Strategea"> <span data-i18n="back">back to DiveDrop</span></a>
+
+  <p class="crumb"><a href="../compatibility/" data-i18n="crumb">Compatibility</a> <span aria-hidden="true">›</span> Garmin</p>
+  <h1 data-i18n="h1">Garmin Descent dives into your SSI logbook</h1>
+  <p class="tag" data-i18n="tag">Garmin switched off its own connection to SSI. Export the FIT file from Garmin Connect, share it with DiveDrop, and the dives that are missing go to MySSI with their depth profile. For the Descent Mk, G1 and X50i, and the Fenix 8.</p>
+  <p class="via" data-i18n="via">Connected to MySSI through the official SSI API</p>
+  <div class="stores"><a class="store" href="https://apps.apple.com/app/id6810127854"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg><span><small data-i18n="btn_small_ios">Download on the</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=be.strategea.divedrop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.207 12zM5.864 2.658 16.802 8.99l-2.303 2.303z"/></svg><span><small data-i18n="btn_small_and">Get it on</small><b>Google Play</b></span></a></div>
+  <p class="trial" data-i18n="trial">First 3 dives free · then €4.99 once · no subscription</p>
+
+  <h2 class="sec" data-i18n="steps_h">Step by step</h2>
+  <div class="flow">
+    <ol><li><span class="n">1</span><h3 data-i18n="s1t">Export from Garmin Connect</h3><p data-i18n="s1d">Open the dive in Garmin Connect and choose Export to FIT. You get a .fit file.</p></li><li><span class="n">2</span><h3 data-i18n="s2t">Share it with DiveDrop</h3><p data-i18n="s2d">Share the .fit file with the app. Several dives? Select all your .fit files in one go, in the file picker or through Share.</p></li><li><span class="n">3</span><h3 data-i18n="cmp_t">Compare</h3><p data-i18n="cmp_d">Dives already in MySSI are recognised, even manually logged ones a few minutes off. Pool dips are skipped.</p></li><li><span class="n">4</span><h3 data-i18n="send_t">Send</h3><p data-i18n="send_d">Tap Send and the missing dives go to SSI with their depth profile.</p></li></ol>
+    <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/></svg><span data-i18n="note"><b>How you hand over a file:</b> on iPhone, long-press the file in Files and choose Share… › DiveDrop. On Android, from Files, Gmail or Drive, tap Share and pick DiveDrop, or open the file with DiveDrop.</span></p>
+  </div>
+  
+
+  <h2 class="sec" data-i18n="data_h">What arrives in your SSI logbook</h2>
+  <p class="lead" data-i18n="data_lead">Built from real imports, not from spec sheets. A tick means we have watched it come out of a real file off that device, a dash means the export does not carry it, and a question mark is an honest gap.</p>
+  <div class="cards"><article class="dev"><header class="dh"><span class="dicon ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M9.4 6.6 10 3h4l.6 3.6M9.4 17.4 10 21h4l.6-3.6M18.3 10.2h1.2M18.3 13.8h1.2"/><path d="M12 9.3V12l1.8 1.1"/></svg></span><div class="dt"><h3>Garmin Descent</h3><span class="pill ok" data-i18n="lg_ok">Confirmed with real dives</span></div></header><div class="mods"><div class="mrow"><span class="mlab" data-i18n="m_tested">Tested</span><span class="mchip t">Mk1</span><span class="mchip t">Mk2</span><span class="mchip t">Mk2i</span><span class="mchip t">Mk2S</span><span class="mchip t">Mk3i</span></div><div class="mrow"><span class="mlab" data-i18n="m_expected">Expected to work</span><span class="mchip e">Mk3</span></div></div><p class="route" data-i18n="descent_mk_route">Garmin Connect › open the dive › Export to FIT, then share the file with DiveDrop.</p><div class="fields"><span class="f y"><i aria-hidden="true">✓</i><span data-i18n="f_profile">Depth profile</span></span><span class="f y"><i aria-hidden="true">✓</i><span data-i18n="f_temp">Water temperature</span></span><span class="f y"><i aria-hidden="true">✓</i><span data-i18n="f_pressure">Tank pressure</span></span><span class="f y"><i aria-hidden="true">✓</i><span data-i18n="f_gps">GPS position</span></span><span class="f n"><i aria-hidden="true">–</i><span data-i18n="f_weight">Weight</span></span><span class="f n"><i aria-hidden="true">–</i><span data-i18n="f_rating">Rating</span></span></div><p class="note" data-i18n="descent_mk_note">Checked against 30 real dives off these watches: open circuit, multi-gas, closed circuit and freediving. With a Garmin tank transmitter the starting pressure comes across as well. Position comes from the surface fix, so the dive site is usually found on its own.</p></article><article class="dev"><header class="dh"><span class="dicon ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M9.4 6.6 10 3h4l.6 3.6M9.4 17.4 10 21h4l.6-3.6M18.3 10.2h1.2M18.3 13.8h1.2"/><path d="M12 9.3V12l1.8 1.1"/></svg></span><div class="dt"><h3>Garmin Descent</h3><span class="pill ok" data-i18n="lg_ok">Confirmed with real dives</span></div></header><div class="mods"><div class="mrow"><span class="mlab" data-i18n="m_tested">Tested</span><span class="mchip t">G1</span><span class="mchip t">X50i</span></div><div class="mrow"><span class="mlab" data-i18n="m_expected">Expected to work</span><span class="mchip e">G2</span></div></div><p class="route" data-i18n="descent_g_route">Same route through Garmin Connect.</p><div class="fields"><span class="f y"><i aria-hidden="true">✓</i><span data-i18n="f_profile">Depth profile</span></span><span class="f y"><i aria-hidden="true">✓</i><span data-i18n="f_temp">Water temperature</span></span><span class="f y"><i aria-hidden="true">✓</i><span data-i18n="f_pressure">Tank pressure</span></span><span class="f y"><i aria-hidden="true">✓</i><span data-i18n="f_gps">GPS position</span></span><span class="f n"><i aria-hidden="true">–</i><span data-i18n="f_weight">Weight</span></span><span class="f n"><i aria-hidden="true">–</i><span data-i18n="f_rating">Rating</span></span></div><p class="note" data-i18n="descent_g_note">Confirmed on real G1 and X50i files, one of them with tank pressure. No G2 file has crossed our desk yet, but it writes the same format. Since Garmin switched off its own SSI connection, exporting the FIT is the only route left out of the Garmin app, and that is the gap this fills.</p></article><article class="dev"><header class="dh"><span class="dicon ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M9.4 6.6 10 3h4l.6 3.6M9.4 17.4 10 21h4l.6-3.6M18.3 10.2h1.2M18.3 13.8h1.2"/><path d="M12 9.3V12l1.8 1.1"/></svg></span><div class="dt"><h3>Garmin Fenix</h3><span class="pill ok" data-i18n="lg_ok">Confirmed with real dives</span></div></header><div class="mods"><div class="mrow"><span class="mlab" data-i18n="m_tested">Tested</span><span class="mchip t">Fenix 8</span></div></div><p class="route" data-i18n="fenix_route">Same route through Garmin Connect.</p><div class="fields"><span class="f y"><i aria-hidden="true">✓</i><span data-i18n="f_profile">Depth profile</span></span><span class="f y"><i aria-hidden="true">✓</i><span data-i18n="f_temp">Water temperature</span></span><span class="f n"><i aria-hidden="true">–</i><span data-i18n="f_pressure">Tank pressure</span></span><span class="f y"><i aria-hidden="true">✓</i><span data-i18n="f_gps">GPS position</span></span><span class="f n"><i aria-hidden="true">–</i><span data-i18n="f_weight">Weight</span></span><span class="f n"><i aria-hidden="true">–</i><span data-i18n="f_rating">Rating</span></span></div><p class="note" data-i18n="fenix_note">Confirmed on a real Fenix 8 scuba dive that a diver sent in. It writes the same dive format as the Descent watches: profile, temperature and the surface position all come across. The Fenix does not pair with a tank transmitter, so there is no tank pressure to carry over.</p></article></div>
+  <figure class="rev"><blockquote lang="en">&ldquo;Thank you so much for this useful and user friendly app! No more manual import from Garmin Dive to SSI App thanks to you! … it also imports dive graphics to SSI.&rdquo;</blockquote><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg><span data-i18n="src_appstore">App Store review · Garmin diver</span></figcaption></figure>
+
+  <h2 class="sec" data-i18n="faq_h">Questions</h2>
+  <div class="faq"><details><summary data-i18n="q1">Garmin used to send my dives to SSI. What changed?</summary><p data-i18n="a1">Garmin switched off its own SSI connection. Since then, exporting the FIT file is the only route left out of the Garmin app, and that is the gap DiveDrop fills.</p></details><details><summary data-i18n="q2">Can I send a whole season at once?</summary><p data-i18n="a2">Yes. Select all your .fit files in one go. A dive that appears twice counts once, and DiveDrop reads your MySSI logbook first and recognises what is already there, including dives you entered by hand, so nothing ends up twice.</p></details><details><summary data-i18n="q3">Does my tank pressure come across?</summary><p data-i18n="a3">On a Descent with a Garmin tank transmitter, the starting pressure comes across as well. The Fenix 8 does not pair with a tank transmitter, so there is no tank pressure to carry over.</p></details><details><summary data-i18n="q4">Does SSI mark the dives as computer-verified?</summary><p data-i18n="a4">No. Dives added this way arrive as unconfirmed, exactly like one you type in by hand, and your dive centre can still verify them. For a certification count the centre verifies from your log either way.</p></details></div>
+
+  <h2 class="sec" data-i18n="more_h">More help</h2>
+  <div class="grid2">
+    <div class="card"><h3 data-i18n="c1t">Full compatibility list</h3><p data-i18n="c1d">Every source DiveDrop reads, how sure we are per computer, and exactly which data survives the trip into your SSI logbook.</p><a class="go" href="../compatibility/" data-i18n="c1a">See the list</a></div>
+    <div class="card"><h3 data-i18n="c2t">Support</h3><p data-i18n="c2d">Something not working, or a file DiveDrop can't read? Write to us; we usually reply within two working days.</p><a class="go" href="../support/" data-i18n="c2a">Go to support</a></div>
+  </div>
+  <p class="others"><span data-i18n="others">Other dive computers and apps:</span> <a href="../shearwater/">Shearwater</a> &bull; <a href="../suunto/">Suunto</a> &bull; <a href="../oceanic-plus/">Oceanic+</a> &bull; <a href="../uddf/">Subsurface, MacDive, Diving Log</a></p>
+
+  <footer>
+    <span>DiveDrop &bull; DIEP CLOUD BV, Pannenhuisstraat 9, 8900 Ieper &bull; BTW / VAT: BE 1038.498.133</span>
+    <span><a href="../" data-i18n="f_home">DiveDrop</a> &bull; <a href="../compatibility/" data-i18n="f_compat">Compatibility</a> &bull; <a href="../changelog/" data-i18n="f_changelog">What's new</a> &bull; <a href="../press/" data-i18n="f_press">Press</a> &bull; <a href="../support/" data-i18n="f_support">Support</a> &bull; <a href="../privacy/" data-i18n="f_privacy">Privacy policy</a> &bull; <span data-i18n="notaff">Other brand names mentioned are the property of their respective owners</span></span>
+    <span><span data-i18n="bydev">By device:</span> <a href="../garmin/">Garmin</a> &bull; <a href="../shearwater/">Shearwater</a> &bull; <a href="../suunto/">Suunto</a> &bull; <a href="../oceanic-plus/">Oceanic+</a> &bull; <a href="../uddf/">Subsurface, MacDive, Diving Log</a></span>
+  </footer>
+</main>
+<script>
+// The English text sits in the HTML itself, so search engines read it without running this script.
+// FR and NL are swapped in from here; the English is read back from the page on first run.
+// Every value is our own text and may carry our own markup (links, bold).
+const T = {
+ "fr": {
+  "back": "retour à DiveDrop",
+  "crumb": "Compatibilité",
+  "h1": "Vos plongées Garmin Descent dans votre carnet SSI",
+  "tag": "Garmin a coupé sa propre liaison avec SSI. Exportez le fichier FIT depuis Garmin Connect, partagez-le avec DiveDrop, et les plongées manquantes partent vers MySSI avec leur profil de profondeur. Pour les Descent Mk, G1 et X50i, et le Fenix 8.",
+  "via": "Connecté à MySSI via l'API officielle de SSI",
+  "btn_small_ios": "Télécharger dans l'",
+  "btn_small_and": "Disponible sur",
+  "trial": "3 premières plongées gratuites · ensuite 4,99 € une seule fois · sans abonnement",
+  "steps_h": "Pas à pas",
+  "s1t": "Exportez depuis Garmin Connect",
+  "s1d": "Ouvrez la plongée dans Garmin Connect et choisissez Export to FIT. Vous obtenez un fichier .fit.",
+  "s2t": "Partagez avec DiveDrop",
+  "s2d": "Partagez le fichier .fit avec l'app. Plusieurs plongées ? Sélectionnez tous vos fichiers .fit en une fois, dans le sélecteur ou via Partager.",
+  "cmp_t": "Comparez",
+  "cmp_d": "Les plongées déjà dans MySSI sont reconnues, même celles saisies à la main avec quelques minutes d'écart. Les trempettes en piscine sont ignorées.",
+  "send_t": "Envoyez",
+  "send_d": "Touchez Envoyer : les plongées manquantes partent vers SSI avec leur profil de profondeur.",
+  "note": "<b>Comment transmettre un fichier :</b> sur iPhone, appui long sur le fichier dans Fichiers, puis Partager… › DiveDrop. Sur Android, depuis Fichiers, Gmail ou Drive, touchez Partager et choisissez DiveDrop, ou ouvrez le fichier avec DiveDrop.",
+  "data_h": "Ce qui arrive dans votre carnet SSI",
+  "data_lead": "Construit à partir d'imports réels, pas de fiches techniques. Une coche, nous l'avons vue sortir d'un vrai fichier de cet appareil ; un tiret, l'export ne la contient pas ; un point d'interrogation est un trou assumé.",
+  "lg_ok": "Confirmé avec de vraies plongées",
+  "m_tested": "Testé",
+  "m_expected": "Devrait fonctionner",
+  "descent_mk_route": "Garmin Connect › ouvrez la plongée › Export to FIT, puis partagez le fichier avec DiveDrop.",
+  "f_profile": "Profil de profondeur",
+  "f_temp": "Température de l'eau",
+  "f_pressure": "Pression du bloc",
+  "f_gps": "Position GPS",
+  "f_weight": "Lestage",
+  "f_rating": "Note",
+  "descent_mk_note": "Vérifié sur 30 vraies plongées issues de ces montres : circuit ouvert, multigaz, recycleur et apnée. Avec un émetteur Garmin, la pression de départ suit aussi. La position vient du point en surface, le site est donc généralement trouvé tout seul.",
+  "descent_g_route": "Même chemin via Garmin Connect.",
+  "descent_g_note": "Confirmé sur de vrais fichiers G1 et X50i, dont un avec la pression du bloc. Aucun fichier G2 ne nous est encore passé entre les mains, mais il écrit le même format. Depuis que Garmin a coupé sa connexion SSI, exporter le FIT est la seule sortie de l'app Garmin, et c'est la brèche que ceci comble.",
+  "fenix_route": "Même chemin via Garmin Connect.",
+  "fenix_note": "Confirmé sur une vraie plongée en scaphandre au Fenix 8, envoyée par un plongeur. Il écrit le même format de plongée que les montres Descent : profil, température et position en surface passent tous. Le Fenix ne se couple pas à un émetteur de bloc, il n'y a donc pas de pression du bloc à transmettre.",
+  "src_appstore": "Avis sur l'App Store · plongeur Garmin",
+  "faq_h": "Questions",
+  "q1": "Garmin envoyait mes plongées à SSI. Qu'est-ce qui a changé ?",
+  "a1": "Garmin a coupé sa connexion SSI. Depuis, exporter le FIT est la seule sortie de l'app Garmin, et c'est la brèche que DiveDrop comble.",
+  "q2": "Puis-je envoyer toute une saison d'un coup ?",
+  "a2": "Oui. Sélectionnez tous vos fichiers .fit en une fois. Une plongée présente deux fois ne compte qu'une fois, et DiveDrop lit d'abord votre carnet MySSI et reconnaît ce qui s'y trouve, y compris les saisies manuelles : rien n'apparaît en double.",
+  "q3": "Ma pression de bloc passe-t-elle ?",
+  "a3": "Sur une Descent avec un émetteur Garmin, la pression de départ suit aussi. Le Fenix 8 ne se couple pas à un émetteur de bloc, il n'y a donc pas de pression du bloc à transmettre.",
+  "q4": "SSI marque-t-il les plongées comme vérifiées par ordinateur ?",
+  "a4": "Non. Les plongées ajoutées ainsi arrivent comme non confirmées, exactement comme une saisie à la main, et votre centre peut toujours les valider. Pour un décompte, le centre valide d'après votre carnet de toute façon.",
+  "more_h": "Plus d'aide",
+  "c1t": "Liste de compatibilité complète",
+  "c1d": "Toutes les sources que DiveDrop lit, notre degré de certitude par ordinateur, et les données qui survivent au voyage vers votre carnet SSI.",
+  "c1a": "Voir la liste",
+  "c2t": "Support",
+  "c2d": "Quelque chose ne fonctionne pas, ou un fichier que DiveDrop ne lit pas ? Écrivez-nous ; nous répondons généralement sous deux jours ouvrés.",
+  "c2a": "Aller au support",
+  "others": "Autres ordinateurs et apps :",
+  "f_home": "DiveDrop",
+  "f_compat": "Compatibilité",
+  "f_changelog": "Nouveautés",
+  "f_press": "Presse",
+  "f_support": "Support",
+  "f_privacy": "Politique de confidentialité",
+  "notaff": "Les autres marques citées appartiennent à leurs propriétaires respectifs",
+  "bydev": "Par appareil :"
+ },
+ "nl": {
+  "back": "terug naar DiveDrop",
+  "crumb": "Compatibiliteit",
+  "h1": "Je Garmin Descent-duiken in je SSI-logboek",
+  "tag": "Garmin zette zijn eigen koppeling met SSI uit. Exporteer het FIT-bestand uit Garmin Connect, deel het met DiveDrop, en de ontbrekende duiken gaan naar MySSI, met diepteprofiel. Voor de Descent Mk, G1 en X50i, en de Fenix 8.",
+  "via": "Gekoppeld met MySSI via de officiële SSI-API",
+  "btn_small_ios": "Download in de",
+  "btn_small_and": "Ontdek het op",
+  "trial": "Eerste 3 duiken gratis · daarna eenmalig € 4,99 · geen abonnement",
+  "steps_h": "Stap voor stap",
+  "s1t": "Exporteer uit Garmin Connect",
+  "s1d": "Open de duik in Garmin Connect en kies Export to FIT. Je krijgt een .fit-bestand.",
+  "s2t": "Deel met DiveDrop",
+  "s2d": "Deel het .fit-bestand met de app. Meerdere duiken? Selecteer al je .fit-bestanden in één keer, in de bestandskiezer of via Delen.",
+  "cmp_t": "Vergelijk",
+  "cmp_d": "Duiken die al in MySSI staan worden herkend, ook manueel gelogde met enkele minuten verschil. Zwembad-dips worden overgeslagen.",
+  "send_t": "Verstuur",
+  "send_d": "Tik op Verstuur en de ontbrekende duiken gaan naar SSI, met diepteprofiel.",
+  "note": "<b>Zo geef je een bestand door:</b> op iPhone druk je lang op het bestand in Bestanden en kies je Deel… › DiveDrop. Op Android tik je vanuit Bestanden, Gmail of Drive op Delen en kies je DiveDrop. Openen met DiveDrop werkt ook.",
+  "data_h": "Wat er in je SSI-logboek komt",
+  "data_lead": "Gebouwd op echte imports, niet op productfiches. Een vinkje hebben we uit een echt bestand van dat toestel zien komen, een streepje betekent dat de export het niet bevat, en een vraagteken is een eerlijk gat.",
+  "lg_ok": "Bevestigd met echte duiken",
+  "m_tested": "Getest",
+  "m_expected": "Verwacht compatibel",
+  "descent_mk_route": "Garmin Connect › open de duik › Export to FIT, deel het bestand daarna met DiveDrop.",
+  "f_profile": "Diepteprofiel",
+  "f_temp": "Watertemperatuur",
+  "f_pressure": "Tankdruk",
+  "f_gps": "GPS-positie",
+  "f_weight": "Lood",
+  "f_rating": "Beoordeling",
+  "descent_mk_note": "Nagekeken op 30 echte duiken van deze horloges: open circuit, multigas, rebreather en apneu. Met een Garmin-zender komt ook de begindruk mee. De positie komt van de oppervlaktefix, dus de stek wordt meestal vanzelf gevonden.",
+  "descent_g_route": "Zelfde weg via Garmin Connect.",
+  "descent_g_note": "Bevestigd op echte G1- en X50i-bestanden, één ervan met tankdruk. Een G2-bestand hebben we nog niet gezien, maar dat schrijft hetzelfde formaat. Sinds Garmin zijn eigen SSI-koppeling uitzette is het FIT-bestand exporteren de enige uitweg uit de Garmin-app, en precies dat gat vult dit.",
+  "fenix_route": "Zelfde weg via Garmin Connect.",
+  "fenix_note": "Bevestigd op een echte scubaduik met een Fenix 8, ingestuurd door een duiker. Hij schrijft hetzelfde duikformaat als de Descent-horloges: profiel, temperatuur en de positie aan de oppervlakte komen allemaal mee. De Fenix koppelt niet met een tankzender, dus er is geen tankdruk om mee te nemen.",
+  "src_appstore": "Review in de App Store · Garmin-duiker",
+  "faq_h": "Vragen",
+  "q1": "Garmin stuurde mijn duiken vroeger naar SSI. Wat is er veranderd?",
+  "a1": "Garmin zette zijn eigen SSI-koppeling uit. Sindsdien is het FIT-bestand exporteren de enige uitweg uit de Garmin-app, en precies dat gat vult DiveDrop.",
+  "q2": "Kan ik een heel seizoen in één keer versturen?",
+  "a2": "Ja. Selecteer al je .fit-bestanden in één keer. Een duik die twee keer voorkomt telt één keer, en DiveDrop leest eerst je MySSI-logboek en herkent wat er al staat, ook handmatige invoer, dus er komt niets dubbel.",
+  "q3": "Komt mijn tankdruk mee?",
+  "a3": "Op een Descent met een Garmin-zender komt ook de begindruk mee. De Fenix 8 koppelt niet met een tankzender, dus er is geen tankdruk om mee te nemen.",
+  "q4": "Markeert SSI de duiken als computer-geverifieerd?",
+  "a4": "Nee. Duiken die zo binnenkomen staan als niet bevestigd, net als een duik die je met de hand intikt, en je duikcentrum kan ze nog altijd bevestigen. Voor een duikaantal bevestigt het centrum toch vanuit je eigen logboek.",
+  "more_h": "Meer hulp",
+  "c1t": "Volledige compatibiliteitslijst",
+  "c1d": "Elke bron die DiveDrop leest, hoe zeker we zijn per computer, en welke gegevens de reis naar je SSI-logboek overleven.",
+  "c1a": "Bekijk de lijst",
+  "c2t": "Support",
+  "c2d": "Werkt iets niet, of een bestand dat DiveDrop niet leest? Schrijf ons; we antwoorden meestal binnen twee werkdagen.",
+  "c2a": "Naar support",
+  "others": "Andere duikcomputers en apps:",
+  "f_home": "DiveDrop",
+  "f_compat": "Compatibiliteit",
+  "f_changelog": "Wat is er nieuw",
+  "f_press": "Pers",
+  "f_support": "Support",
+  "f_privacy": "Privacybeleid",
+  "notaff": "Andere vermelde merknamen zijn eigendom van hun respectieve eigenaars",
+  "bydev": "Per toestel:"
+ }
+};
+T.en = {};
+document.querySelectorAll('[data-i18n]').forEach(el => { T.en[el.dataset.i18n] = el.innerHTML; });
+
+function apply(lang){
+  const t = T[lang] || T.en;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t[el.dataset.i18n] ?? T.en[el.dataset.i18n]; });
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  try { localStorage.setItem('divedrop.lang', lang); } catch (e) {}
+}
+document.querySelectorAll('.lang-toggle button').forEach(b => b.addEventListener('click', () => apply(b.dataset.lang)));
+let start = 'en';
+try { start = localStorage.getItem('divedrop.lang') || (l => l.startsWith('nl') ? 'nl' : l.startsWith('fr') ? 'fr' : 'en')((navigator.language || '').toLowerCase()); } catch (e) {}
+apply(start);
+</script>
+</body>
+</html>

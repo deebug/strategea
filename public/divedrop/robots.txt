@@ -1,0 +1,5 @@
+# Served as https://divedrop.app/robots.txt (see public/_redirects); strategea.be does not use this file.
+User-agent: *
+Allow: /
+
+Sitemap: https://divedrop.app/sitemap.xml

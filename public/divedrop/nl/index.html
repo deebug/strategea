@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="nl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiveDrop – je duikexports in je SSI-logboek | Strategea</title>
+<meta name="description" content="Deel je export uit Oceanic+ (Apple Watch), Garmin, Suunto, Shearwater of UDDF en DiveDrop zet de ontbrekende duiken in je MySSI-logboek, met diepteprofiel. Voor iPhone en Android.">
+<meta property="og:title" content="DiveDrop">
+<meta property="og:description" content="Deel je duikexport. Je SSI-logboek is bij, met profiel. iPhone en Android.">
+<link rel="canonical" href="https://divedrop.app/nl/">
+<link rel="alternate" hreflang="en" href="https://divedrop.app/">
+<link rel="alternate" hreflang="fr" href="https://divedrop.app/fr/">
+<link rel="alternate" hreflang="nl" href="https://divedrop.app/nl/">
+<link rel="alternate" hreflang="x-default" href="https://divedrop.app/">
+<meta property="og:url" content="https://divedrop.app/nl/">
+<meta property="og:image" content="https://divedrop.app/img/og-divedrop.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:video" content="https://divedrop.app/video/divedrop-1.2.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&amp;family=Outfit:wght@300;400;600;800&amp;display=swap">
+<style>
+  :root{--bg-color:#f9f9fb;--text-primary:#111827;--text-secondary:#4b5563;--muted:#9099a8;--accent-1:#54b3d6;--accent-2:#2a5a8a;--card-bg:#fff;--line:rgba(17,24,39,.08)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Outfit','Montserrat',sans-serif;background:var(--bg-color);color:var(--text-primary);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--accent-2)}
+  .wrap{max-width:1000px;margin:0 auto;padding:4rem 1.25rem 3rem}
+  .lang-toggle{position:absolute;top:2rem;right:2rem;display:flex;background:var(--card-bg);border-radius:50px;box-shadow:0 4px 6px -1px rgba(0,0,0,.05);padding:.25rem;z-index:10}
+  .lang-toggle a{display:block;text-decoration:none;background:transparent;border:0;padding:.5rem 1rem;font-family:inherit;font-weight:600;font-size:.9rem;color:var(--text-secondary);border-radius:50px;cursor:pointer;transition:all .3s}
+  .lang-toggle a.active{background:var(--text-primary);color:#fff}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:600;color:var(--text-secondary);font-size:.9rem;text-decoration:none;margin-bottom:3rem}
+  .brand img{height:30px}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;margin-bottom:4rem}
+  .hero .icon{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 30px -5px rgba(42,90,138,.35);margin-bottom:1.25rem}
+  h1{font-size:3rem;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin-bottom:.75rem}
+  .tag{font-size:1.25rem;color:var(--text-secondary);font-weight:300;max-width:34ch;margin-bottom:1.5rem}
+
+  /* store buttons */
+  .via{font-size:.85rem;color:var(--muted);margin:-1rem 0 1.5rem}
+  .who{font-size:1rem;line-height:1.55;color:var(--text-secondary);max-width:44ch;margin:-.6rem 0 1.6rem}
+  .trial{margin-top:.8rem;font-size:.92rem;font-weight:500;color:var(--text-secondary)}
+  .stores{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+  .store{display:inline-flex;align-items:center;gap:.7rem;background:var(--text-primary);color:#fff;text-decoration:none;padding:.7rem 1.25rem;border-radius:14px;transition:transform .3s,box-shadow .3s}
+  .store:hover{transform:translateY(-2px);box-shadow:0 10px 25px -5px rgba(0,0,0,.25)}
+  .store svg{width:22px;height:22px;flex:none;fill:currentColor}
+  .store b{display:block;font-size:1rem;font-weight:700;line-height:1.15}
+  .store small{display:block;font-size:.7rem;font-weight:400;opacity:.75;letter-spacing:.02em}
+  .store.soon{background:var(--card-bg);color:var(--text-secondary);border:1px dashed rgba(17,24,39,.22);cursor:default}
+  .store.soon:hover{transform:none;box-shadow:none}
+  [hidden]{display:none!important}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .how-link{display:inline-block;margin-top:1rem;font-weight:600;font-size:.95rem}
+  .video{margin:3.5rem 0 0}
+  .reviews{margin:3.5rem 0 0}
+  .rev-track{display:grid;grid-auto-flow:column;grid-auto-columns:min(34rem,86%);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:.25rem .1rem 1rem}
+  .rev-track::-webkit-scrollbar{display:none}
+  .rev{scroll-snap-align:start;background:var(--card-bg);border-radius:22px;padding:1.6rem 1.7rem;border:1px solid rgba(0,0,0,.03);box-shadow:0 10px 30px -8px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:1rem;margin:0}
+  .rev blockquote{margin:0;font-size:1.2rem;font-weight:300;line-height:1.55;color:var(--text-primary);text-wrap:pretty}
+  .rev figcaption{margin-top:auto;display:flex;align-items:center;gap:.45rem;font-size:.85rem;font-weight:500;color:var(--muted)}
+  .rev figcaption svg{width:15px;height:15px;fill:currentColor}
+  .rev-nav{display:flex;align-items:center;gap:.5rem;margin-top:.2rem}
+  .rev-nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(17,24,39,.12);background:var(--card-bg);color:var(--text-primary);font:inherit;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,opacity .2s}
+  .rev-nav button:hover:not(:disabled){background:#eef3f7}
+  .rev-nav button:disabled{opacity:.35;cursor:default}
+  .rev-nav button:focus-visible{outline:2px solid var(--accent-1);outline-offset:2px}
+  .rev-dots{display:flex;gap:.35rem;margin-left:.4rem}
+  .rev-dots span{width:7px;height:7px;border-radius:50%;background:rgba(17,24,39,.18);transition:background .2s}
+  .rev-dots span.on{background:var(--accent-2)}
+  .videobox{position:relative;margin-top:1.25rem;border-radius:24px;overflow:hidden;background:#0d0f14;aspect-ratio:16/9;box-shadow:0 20px 45px -15px rgba(17,24,39,.25)}
+  .videobox video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0d0f14}
+  .vidbtn{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;display:block}
+  .vidbtn img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .vidbtn:hover img{transform:scale(1.02)}
+  .vidbtn .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px -10px rgba(13,20,30,.3);display:flex;align-items:center;justify-content:center;transition:transform .35s ease,background .35s ease,box-shadow .35s ease}
+  .vidbtn .play svg{width:24px;height:24px;margin-left:3px;color:var(--accent-2);fill:var(--accent-2);transition:fill .35s ease}
+  .vidbtn:hover .play{background:#fff;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 14px 34px -12px rgba(13,20,30,.38)}
+  .vidbtn:hover .play svg{color:var(--accent-1);fill:var(--accent-1)}
+
+  .phones{display:flex;gap:1rem;justify-content:center}
+  .phones img{width:31%;border-radius:22px;box-shadow:0 20px 40px -10px rgba(17,24,39,.25);background:#fff}
+  .phones img:nth-child(2){transform:translateY(-18px)}
+
+  h2{font-size:1.6rem;font-weight:600;margin:3.5rem 0 1.25rem}
+  .lead{color:var(--text-secondary);line-height:1.6;max-width:64ch;margin:-.6rem 0 1.5rem}
+
+  /* platform cards */
+  .platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem}
+  .plat{background:var(--card-bg);border-radius:24px;padding:1.75rem;box-shadow:0 10px 30px -5px rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.02);display:flex;flex-direction:column;gap:.9rem}
+  .plat header{display:flex;align-items:center;gap:.7rem}
+  .plat header svg{width:26px;height:26px;fill:var(--text-primary);flex:none}
+  .plat h3{font-size:1.15rem;font-weight:700}
+  .plat .req{color:var(--muted);font-size:.85rem;font-weight:400;display:block;margin-top:.1rem}
+  .plat p{color:var(--text-secondary);line-height:1.6;font-size:.95rem}
+  .plat .route{border-top:1px solid var(--line);padding-top:.9rem;font-size:.93rem;color:var(--text-secondary);line-height:1.6}
+  .plat .route b{color:var(--text-primary);font-weight:600}
+  .plat .stores{margin-top:auto;padding-top:.3rem}
+
+  .flow{background:var(--card-bg);border-radius:24px;padding:2rem 1.9rem 1.6rem;box-shadow:0 10px 30px -5px rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.02)}
+  .flow ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;margin:0;padding:0}
+  .flow li{position:relative}
+  .flow li:not(:last-child)::after{content:"";position:absolute;top:17px;left:46px;right:calc(-1.6rem + 8px);height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent-1),rgba(84,179,214,.25))}
+  .flow .n{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#fff;font-weight:700;font-size:.95rem;margin-bottom:.9rem;position:relative;z-index:1}
+  .flow h3{font-size:1.05rem;font-weight:600;margin-bottom:.4rem}
+  .flow li p{color:var(--text-secondary);font-size:.92rem;line-height:1.55}
+  .flow .note{display:flex;gap:.7rem;align-items:flex-start;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--text-secondary);font-size:.92rem;line-height:1.55}
+  .flow .note svg{width:20px;height:20px;flex:none;margin-top:.1rem;fill:none;stroke:var(--accent-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .flow .note b{color:var(--text-primary);font-weight:600}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+  .feat-vis{aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#f2f2f7;margin:-.5rem -.5rem 1.4rem;position:relative}
+  .feat-vis img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .feat-vis img[data-feat="profile"],.feat-vis img[data-feat="site"]{object-fit:contain;background:#fff;padding:.7rem;box-sizing:border-box}
+  .feat-vis:has(img[data-feat]){background:#fff;border:1px solid var(--line)}
+  .mock{padding:.55rem .7rem;display:flex;flex-direction:column;gap:.35rem;height:100%;justify-content:center}
+  .mock .row{background:#fff;border-radius:11px;padding:.4rem .7rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-size:.78rem;line-height:1.25}
+  .mock .row b{display:block;font-weight:600;color:var(--text-primary);font-variant-numeric:tabular-nums}
+  .mock .row small{color:var(--muted);font-variant-numeric:tabular-nums}
+  .mock .row.dim{opacity:.6}
+  .chip{font-size:.68rem;font-weight:600;padding:.18rem .5rem;border-radius:999px;white-space:nowrap;text-align:right}
+  .chip.new{background:#e3efff;color:#0556b0}.chip.in{background:#ececf0;color:#52525b}.chip.ok{background:#dcf5e3;color:#16803c}.chip.skip{background:#ececf0;color:#71717a}
+  .chip-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:.1rem}.chip-wrap i{font-style:normal;font-size:.65rem;color:var(--muted)}
+  .privacy-vis{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%, #e3f2f8 0%, #f2f2f7 70%)}
+  .privacy-vis svg{width:78px;height:78px;fill:none;stroke:var(--accent-2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .card{background:var(--card-bg);border-radius:24px;padding:2rem;box-shadow:0 10px 30px -5px rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.02)}
+  .card h3{font-size:1.1rem;font-weight:600;margin-bottom:.5rem}
+  .newtag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#f6e6fb;color:#8e24aa;border-radius:999px;padding:.22rem .6rem;margin-bottom:.6rem}
+  .card p,.card li{color:var(--text-secondary);line-height:1.6}
+  .card ul{padding-left:1.1rem}
+  .price{font-size:2.4rem;font-weight:800;letter-spacing:-.02em}
+  .price small{font-size:1rem;font-weight:400;color:var(--text-secondary)}
+
+  /* faq */
+  .faqgroup{margin-bottom:1.5rem}
+  .faqgroup h3{display:flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-secondary);margin-bottom:.7rem}
+  .faqgroup h3 svg{width:16px;height:16px;fill:var(--text-secondary)}
+  .faq details{background:var(--card-bg);border-radius:16px;padding:1rem 1.25rem;margin-bottom:.6rem;border:1px solid rgba(0,0,0,.03)}
+  .faq summary{cursor:pointer;font-weight:600}
+  .faq p{color:var(--text-secondary);margin-top:.5rem;line-height:1.6}
+  .more{color:var(--text-secondary);line-height:1.6}
+  .trust{list-style:none;margin:4rem 0 0;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
+  .trust li{display:flex;align-items:center;gap:.45rem;font-size:.85rem;color:var(--text-secondary)}
+  .trust svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--accent-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  [hidden]{display:none!important}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr}.feat-vis{aspect-ratio:16/11}.flow{padding:1.6rem 1.3rem 1.3rem}.flow ol{grid-template-columns:1fr;gap:1.4rem}.flow li{padding-left:52px}.flow .n{position:absolute;left:0;top:0;margin:0}.flow li:not(:last-child)::after{top:42px;left:16px;right:auto;bottom:calc(-1.4rem + 6px);width:2px;height:auto;background:linear-gradient(180deg,var(--accent-1),rgba(84,179,214,.25))}.hero{grid-template-columns:1fr}h1{font-size:2.3rem}.lang-toggle{top:1rem;right:1rem}.wrap{padding-top:5rem}}
+</style>
+</head>
+<body>
+<div class="lang-toggle" aria-label="Language"><a href="../" lang="en" hreflang="en">EN</a><a href="../fr/" lang="fr" hreflang="fr">FR</a><a href="./" lang="nl" hreflang="nl" class="active" aria-current="page">NL</a></div>
+<script src="../nav.js"></script>
+<main class="wrap">
+  <a class="brand" href="https://strategea.be/"><img src="../img/strategea.svg" alt="Strategea"> <span data-i18n="by">een app van Strategea</span></a>
+
+  <section class="hero">
+    <div>
+      <img class="icon" src="../img/icon.png" alt="DiveDrop app icon">
+      <h1>DiveDrop</h1>
+      <p class="tag" data-i18n="tag">Deel je duik-export met DiveDrop. Je SSI-logboek is bijgewerkt. Met diepteprofiel.</p>
+      <p class="who" data-i18n="who">Voor SSI-duikers met een Garmin Descent, Suunto, Shearwater of Oceanic+ op Apple Watch, of met een logboek in Subsurface, MacDive of Diving Log.</p>
+      <p class="via" data-i18n="via">Gekoppeld met MySSI via de officiële SSI-API</p>
+      <div class="stores" id="heroStores"><a class="store" href="https://apps.apple.com/app/id6810127854"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"></path></svg><span><small>Download in de</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=be.strategea.divedrop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.207 12zM5.864 2.658 16.802 8.99l-2.303 2.303z"></path></svg><span><small>Ontdek het op</small><b>Google Play</b></span></a></div>
+      <p class="trial" data-i18n="trial">Eerste 3 duiken gratis · daarna eenmalig € 4,99 · geen abonnement</p>
+      <a class="how-link" href="#how" data-i18n="how_link">Zo werkt het</a>
+    </div>
+    <div class="phones">
+      <img data-shot="04-share-sheet" alt="Share sheet with DiveDrop" src="../img/nl-04-share-sheet.png">
+      <img data-shot="12-list" data-l3="" alt="DiveDrop dive list with sync status" src="../img/nl-12-list.jpg">
+      <img data-shot="12-detail" data-l3="" alt="Dive detail with nitrox, tank and weight added, and the depth profile" src="../img/nl-12-detail.jpg">
+    </div>
+  </section>
+
+  <section class="video">
+    <h2 data-i18n="vid_h">Bekijk het in 25 seconden</h2>
+    <p class="lead" data-i18n="vid_lead">Vul aan wat je duikcomputer niet weet, verstuur het naar je logboek, werk het later bij.</p>
+    <div class="videobox" id="videobox">
+      <button class="vidbtn" id="vidPlay" type="button">
+        <img src="../img/video-still-12.jpg" alt="" width="1600" height="900" loading="lazy">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.8v10.4l8.6-5.2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></path></svg></span>
+        <span class="sr" data-i18n="vid_play">Speel de video af</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="reviews" aria-roledescription="carousel" data-i18n-aria="rev_label" aria-label="Wat duikers zeggen">
+    <div class="rev-track" id="revTrack"><figure class="rev"><blockquote lang="en">“Thank you so much for this useful and user friendly app! No more manual import from Garmin Dive to SSI App thanks to you! … it also imports dive graphics to SSI.”</blockquote><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"></path></svg><span>Review in de App Store · Garmin-duiker</span></figcaption></figure><figure class="rev"><blockquote lang="nl">“Bedankt voor DiveDrop. Ik zette er tientallen duiken mee in SSI, en ik ben echt blij dat dit eindelijk kan.”</blockquote><figcaption><span>DiveDrop-gebruiker</span></figcaption></figure><figure class="rev"><blockquote lang="en">“THANK YOU so much for this!! I did not want to have to type 100+ dives one at a time in the app on my phone. … thank you thank you thank you”</blockquote><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"></path></svg><span>Review in de App Store · Garmin-duiker</span></figcaption></figure></div>
+    <div class="rev-nav">
+      <button type="button" id="revPrev" data-i18n-aria="rev_prev" aria-label="Vorige review" disabled="">←</button>
+      <button type="button" id="revNext" data-i18n-aria="rev_next" aria-label="Volgende review">→</button>
+      <div class="rev-dots" id="revDots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <h2 id="download" data-i18n="plat_h">Op iPhone en op Android</h2>
+  <p class="lead" data-i18n="plat_lead">Dezelfde app, dezelfde prijs, dezelfde duiken in je logboek. Elke ondersteunde computer werkt op allebei.</p>
+  <div class="platforms">
+    <article class="plat">
+      <header>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"></path></svg>
+        <div><h3 data-i18n="ios_h">iPhone</h3><span class="req" data-i18n="ios_req">iOS 17 of nieuwer</span></div>
+      </header>
+      <p data-i18n="ios_p">Deel rechtstreeks vanuit Mail of Bestanden. De app hoeft niet eens open.</p>
+      <p class="route" data-i18n="ios_route"><b>Zo geef je een bestand door:</b> druk lang op de downloadlink in Mail, of op het bestand in Bestanden, en kies Deel… › DiveDrop.</p>
+      <div class="stores" id="iosStore"><a class="store" href="https://apps.apple.com/app/id6810127854"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"></path></svg><span><small>Download in de</small><b>App Store</b></span></a></div>
+    </article>
+    <article class="plat">
+      <header>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.14-.52.38.38 0 0 0-.52.14l-1.86 3.22a11.43 11.43 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.52-.14.38.38 0 0 0-.14.52L6.4 9.48A10.81 10.81 0 0 0 1 18h22a10.81 10.81 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 1.25-1.25A1.25 1.25 0 0 1 7 15.25zm10 0a1.25 1.25 0 1 1 1.25-1.25A1.25 1.25 0 0 1 17 15.25z"></path></svg>
+        <div><h3 data-i18n="and_h">Android</h3><span class="req" data-i18n="and_req">Android 8.0 of nieuwer</span></div>
+      </header>
+      <p data-i18n="and_p">Deel vanuit Bestanden, Gmail of Drive. Twee tikken en je duiken staan in SSI.</p>
+      <p class="route" data-i18n="and_route"><b>Zo geef je een bestand door:</b> vanuit Bestanden, Gmail of Drive tik je op Delen en kies je DiveDrop. Openen met DiveDrop werkt ook.</p>
+      <div class="stores" id="andStore"><a class="store" href="https://play.google.com/store/apps/details?id=be.strategea.divedrop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.207 12zM5.864 2.658 16.802 8.99l-2.303 2.303z"></path></svg><span><small>Ontdek het op</small><b>Google Play</b></span></a></div>
+    </article>
+  </div>
+
+  <h2 id="how" data-i18n="how">Zo werkt het</h2>
+  <div class="flow">
+    <ol>
+      <li><span class="n">1</span><h3 data-i18n="s1t">Exporteer</h3><p data-i18n="s1d">In Oceanic+: Logbook › Export Dives, en je krijgt een mail met een downloadlink. Garmin, Suunto, Shearwater en Subsurface geven je meteen een bestand.</p></li>
+      <li><span class="n">2</span><h3 data-i18n="s2t">Deel met DiveDrop</h3><p data-i18n="s2d">Deel de link of het bestand met de app. DiveDrop downloadt de export, leest de duiken en vergelijkt ze met je SSI-logboek.</p></li>
+      <li><span class="n">3</span><h3 data-i18n="s4t">Vergelijk</h3><p data-i18n="s4d">Duiken die al in MySSI staan worden herkend, ook manueel gelogde met enkele minuten verschil. Zwembad-dips worden overgeslagen.</p></li>
+      <li><span class="n">4</span><h3 data-i18n="s3t">Verstuur</h3><p data-i18n="s3d">Tik op Verstuur en de ontbrekende duiken gaan naar SSI, met diepteprofiel.</p></li>
+    </ol>
+    <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg><span><b data-i18n="s5t">Verfijn in de app</b> · <span data-i18n="s5d">Open DiveDrop voor de dieptegrafiek, duikstekken, en om een duik te negeren of opnieuw te versturen.</span></span></p>
+  </div>
+
+  <h2 data-i18n="what">Wat er in je logboek komt</h2>
+  <div class="grid2">
+    <div class="card"><div class="feat-vis"><img data-feat="edit" data-l3="" alt="" loading="lazy" src="../img/nl-feat-edit.jpg"></div><span class="newtag" data-i18n="new12">Nieuw in 1.2</span><h3 data-i18n="f5t">Vul aan wat je duikcomputer niet weet</h3><p data-i18n="f5d">Nitrox, inhoud en materiaal van je fles, begin- en einddruk, lood, zicht, luchttemperatuur, score en notities. Vul ze aan vóór je verstuurt, of zet gas, fles en lood in één tik op alle duiken van je trip.</p></div>
+    <div class="card"><div class="feat-vis"><img data-feat="update" data-l3="" alt="" loading="lazy" src="../img/nl-feat-update.jpg"></div><span class="newtag" data-i18n="new12">Nieuw in 1.2</span><h3 data-i18n="f6t">Iets vergeten? Werk bij in SSI</h3><p data-i18n="f6d">Een duik aangepast die je al met DiveDrop verstuurde? Die staat dan op Bijwerken. Eén tik en SSI werkt diezelfde duik bij: zelfde duiknummer, geen dubbel, en hij telt niet als gratis duik.</p></div>
+    <div class="card"><div class="feat-vis"><img data-feat="profile" alt="" loading="lazy" src="../img/nl-feat-profile.jpg"></div><h3 data-i18n="f1t">Het volledige diepteprofiel</h3><p data-i18n="f1d">Elke sample van je computer: diepte, watertemperatuur, opstijgsnelheid en opstijgalarmen, zodat de duik er in MySSI uitziet als een gesyncte computerduik.</p></div>
+    <div class="card"><div class="feat-vis"><img data-feat="site" alt="" loading="lazy" src="../img/nl-feat-site.jpg"></div><h3 data-i18n="f2t">De juiste duikstek</h3><p data-i18n="f2d">DiveDrop legt je instappunt naast SSI's eigen database van 24.000 geverifieerde stekken en kiest de dichtstbijzijnde. Wijzigen kan in twee tikken.</p></div>
+    <div class="card"><div class="feat-vis"><div class="mock" id="dupMock" aria-hidden="true"><div class="row"><span><b>22 aug, 14:22</b><small>8,2 m · 49 min</small></span><span class="chip-wrap"><span class="chip new">Nieuw</span></span></div><div class="row"><span><b>13 aug, 20:00</b><small>8,1 m · 26 min</small></span><span class="chip-wrap"><span class="chip in">In SSI</span><i>±6 min</i></span></div><div class="row"><span><b>19 aug, 19:53</b><small>14,7 m · 48 min</small></span><span class="chip-wrap"><span class="chip ok">Gesynct</span></span></div><div class="row dim"><span><b>2 aug, 11:05</b><small>Zwembad · 3,4 m · 4 min</small></span><span class="chip-wrap"><span class="chip skip">Overgeslagen</span></span></div></div></div><h3 data-i18n="f3t">Geen dubbels</h3><p data-i18n="f3d">Je bestaande MySSI-logboek is de bron. Wat er al in staat blijft staan; manueel gelogde duiken worden herkend op dag, tijd, diepte en duur.</p></div>
+    <div class="card"><div class="feat-vis privacy-vis" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3l18 18"></path><path d="M10.6 5.1A10.5 10.5 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3.1 4"></path><path d="M6.6 6.6C3.9 8.4 2.5 12 2.5 12S6 19 12 19a9.6 9.6 0 0 0 5.4-1.6"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></div><h3 data-i18n="f4t">Je wachtwoord blijft bij SSI</h3><p data-i18n="f4d">Je koppelt DiveDrop in MySSI zelf, dus DiveDrop ziet je SSI-wachtwoord nooit. Een kleine doorgeefdienst ondertekent alleen de aanvragen aan SSI en bewaart niets. Geen analytics, geen advertenties.</p></div>
+  </div>
+
+  <h2 data-i18n="pricing">Prijs</h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="price">€0 <small data-i18n="p_free_s">om te starten</small></div>
+      <p data-i18n="p_free">Gratis downloaden. Je eerste 3 duiken naar SSI zijn gratis, zodat je met je eigen logboek ziet dat het werkt.</p>
+    </div>
+    <div class="card">
+      <div class="price">€4,99 <small data-i18n="p_once_s">eenmalig, geen abonnement</small></div>
+      <p data-i18n="p_once">Ontgrendel onbeperkt duiken met één in-app-aankoop. Gekocht op het platform dat je gebruikt; elke winkel houdt zijn eigen aankopen bij.</p>
+    </div>
+  </div>
+
+  <h2 data-i18n="faq">Vragen</h2>
+  <div class="faq">
+    <details><summary data-i18n="q1">Werkt het met mijn duikcomputer?</summary><p data-i18n="a1">Kan die je een UDDF- of FIT-bestand geven, dan ja: Oceanic+ op Apple Watch, Garmin Descent, Suunto, Shearwater, Subsurface, MacDive, Diving Log en meer. De <a href="compatibility/">compatibiliteitslijst</a> toont per computer hoe zeker we zijn en welke gegevens meekomen.</p></details>
+    <details><summary data-i18n="q2">Markeert SSI de duiken als computer-geverifieerd?</summary><p data-i18n="a2">Nee. Duiken die zo binnenkomen staan als niet bevestigd, net als een duik die je met de hand intikt, en je duikcentrum kan ze nog altijd bevestigen. Voor een duikaantal bevestigt het centrum toch vanuit je eigen logboek.</p></details>
+    <details><summary data-i18n="q3">Is dit een officieel SSI-product?</summary><p data-i18n="a3">Ja. DiveDrop is door SSI nagekeken en goedgekeurd en gebruikt de officiële API van SSI. Je koppelt de app zelf met MySSI en kan ze altijd ontkoppelen.</p></details>
+    <p class="more" data-i18n="faq_more">Nog vragen? Bekijk de <a href="support/">supportpagina</a>.</p>
+  </div>
+
+  <ul class="trust"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg><span data-i18n="trust_eu">Belgisch bedrijf, Europees recht</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span data-i18n="trust_lock">Je SSI-wachtwoord komt nooit bij DiveDrop</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.1A10.5 10.5 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3.1 4"></path><path d="M6.6 6.6C3.9 8.4 2.5 12 2.5 12S6 19 12 19a9.6 9.6 0 0 0 5.4-1.6"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg><span data-i18n="trust_eye">Geen tracking, geen reclame</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg><span data-i18n="trust_shield">Je gegevens worden nooit verkocht of gedeeld</span></li></ul>
+
+</main>
+<footer class="ddfoot"><div class="ddfoot-in"><div class="ddfoot-brand"><a class="ddfoot-logo" href="./"><img src="../img/icon.png" alt="" width="34" height="34"><span>DiveDrop</span></a><p>De exports van je duikcomputer, rechtstreeks in je SSI-logboek. Voor iPhone en Android.</p><p class="ddfoot-stores"><a href="https://apps.apple.com/app/id6810127854">App Store</a><a href="https://play.google.com/store/apps/details?id=be.strategea.divedrop">Google Play</a></p></div><nav class="ddfoot-cols" aria-label="Voettekst"><div><p class="ddfoot-h">De app</p><ul><li><a href="#download">Downloaden</a></li><li><a href="changelog/">Wat is er nieuw</a></li><li><a href="compatibility/">Compatibiliteit</a></li><li><a href="press/">Perskit</a></li></ul></div><div><p class="ddfoot-h">Duikcomputers</p><ul><li><a href="oceanic-plus/">Oceanic+ (Apple Watch)</a></li><li><a href="garmin/">Garmin Descent</a></li><li><a href="shearwater/">Shearwater</a></li><li><a href="suunto/">Suunto</a></li><li><a href="uddf/">Subsurface, MacDive, Diving Log</a></li></ul></div><div><p class="ddfoot-h">Hulp</p><ul><li><a href="support/">Support</a></li><li><a href="mailto:support@divedrop.app">support@divedrop.app</a></li><li><a href="../privacy/#nederlands">Privacybeleid</a></li></ul></div></nav></div><div class="ddfoot-bottom"><span>© 2026 DIEP CLOUD BV · Pannenhuisstraat 9, 8900 Ieper · btw BE 1038.498.133</span><span class="ddfoot-acc"><img src="../img/ssi-logo.svg" alt="SSI" width="26" height="14"> SSI Accredited App Developer</span><span class="ddfoot-lang"><a href="../" lang="en" hreflang="en">EN</a><a href="../fr/" lang="fr" hreflang="fr">FR</a><a href="./" lang="nl" hreflang="nl" aria-current="page">NL</a></span><p class="ddfoot-note">Andere vermelde merknamen zijn eigendom van hun respectieve eigenaars.</p></div></footer>
+<script>
+// Flip to true the moment Google approves the app; every Play button on the page turns into a real link.
+const ANDROID_LIVE = true;
+// iPhone 1.1.0 is released in the App Store (20 Nov 2026).
+const IOS_LIVE = true;
+const APP_STORE = "https://apps.apple.com/app/id6810127854";
+const PLAY_STORE = "https://play.google.com/store/apps/details?id=be.strategea.divedrop";
+
+const APPLE_PATH = "M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z";
+const PLAY_PATH = "M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.207 12zM5.864 2.658 16.802 8.99l-2.303 2.303z";
+const svg = d => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function storeButtons(t, which) {
+  const apple = IOS_LIVE
+    ? '<a class="store" href="' + APP_STORE + '">' + svg(APPLE_PATH) +
+      '<span><small>' + esc(t.btn_small_ios) + '</small><b>App Store</b></span></a>'
+    : '<span class="store soon">' + svg(APPLE_PATH) +
+      '<span><small>' + esc(t.btn_small_soon) + '</small><b>App Store</b></span></span>';
+  const play = ANDROID_LIVE
+    ? '<a class="store" href="' + PLAY_STORE + '">' + svg(PLAY_PATH) +
+      '<span><small>' + esc(t.btn_small_and) + '</small><b>Google Play</b></span></a>'
+    : '<span class="store soon">' + svg(PLAY_PATH) +
+      '<span><small>' + esc(t.btn_small_soon) + '</small><b>Google Play</b></span></span>';
+  return which === 'ios' ? apple : which === 'and' ? play : apple + play;
+}
+
+const T = {
+ en: {new12:"New in 1.2", f5t:"Add what your dive computer doesn't know", f5d:"Nitrox, tank size and material, start and end pressure, weight, visibility, air temperature, rating and notes. Fill them in before you send, or set gas, tank and weight on every dive of your trip in one tap.", f6t:"Forgot something? Update it in SSI", f6d:"Changed a dive you already sent with DiveDrop? It is marked Update. One tap and SSI updates that same dive: same dive number, no duplicate, and it doesn't use a free dive.",
+  by:"an app by Strategea", tag:"Share your dive export with DiveDrop. Your SSI logbook is up to date. Depth profile included.", who:"For SSI divers with a Garmin Descent, Suunto, Shearwater or Oceanic+ on Apple Watch, or with a logbook in Subsurface, MacDive or Diving Log.", via:"Connected to MySSI through the official SSI API", trial:"First 3 dives free · then €4.99 once · no subscription",
+  btn_small_ios:"Download on the", btn_small_and:"Get it on", btn_small_soon:"In review, coming to", btn_small_paused:"Temporarily unavailable on",
+  how_link:"How it works", how:"How it works",
+  vid_h:"See it in 25 seconds", vid_lead:"Add what your dive computer doesn't know, send it to your logbook, update it later.",
+  vid_play:"Play the video",
+  src_appstore:"App Store review · Garmin diver", src_user:"DiveDrop user", rev_prev:"Previous review", rev_next:"Next review", rev_label:"What divers say",
+  plat_h:"On iPhone and on Android", plat_lead:"Same app, same price, same dives in your logbook. Every supported computer works on both.",
+  ios_h:"iPhone", ios_req:"iOS 17 or later",
+  ios_p:"Share straight from Mail or Files. The app doesn't even have to open.",
+  ios_route:"<b>How you hand over a file:</b> long-press the download link in Mail, or the file in Files, and choose Share… › DiveDrop.",
+  and_h:"Android", and_req:"Android 8.0 or later",
+  and_p:"Share from Files, Gmail or Drive. Two taps and your dives are in SSI.",
+  and_route:"<b>How you hand over a file:</b> from Files, Gmail or Drive, tap Share and pick DiveDrop. Or open the file with DiveDrop.",
+  s1t:"Export", s1d:"In Oceanic+: Logbook › Export Dives, and you get an email with a download link. Garmin, Suunto, Shearwater and Subsurface give you a file directly.",
+  s2t:"Share it with DiveDrop", s2d:"Share the link or the file with the app. DiveDrop downloads the export, reads the dives and compares them with your SSI logbook.",
+  s3t:"Send", s3d:"Tap Send and the missing dives go to SSI with their depth profile.",
+  s4t:"Compare", s4d:"Dives already in MySSI are recognised, even manually logged ones a few minutes off. Pool dips are skipped.",
+  s5t:"Fine-tune in the app", s5d:"Open DiveDrop for the depth chart, dive sites, and to ignore or re-send a dive.",
+  what:"What goes into your logbook", f1t:"The full depth profile", f1d:"Every sample from your computer: depth, water temperature, ascent rate and ascent alarms, so the dive looks in MySSI like a computer-synced one.",
+  f2t:"The right dive site", f2d:"DiveDrop matches your entry point against SSI's own database of 24,000 verified sites and picks the nearest one. Change it in two taps.",
+  f3t:"No duplicates", f3d:"Your existing MySSI logbook is the source of truth. Dives already there stay there; dives you logged by hand are recognised by day, time, depth and duration.",
+  f4t:"Your password stays with SSI", f4d:"You link DiveDrop in MySSI itself, so DiveDrop never sees your SSI password. A small relay only signs the requests to SSI and stores nothing. No analytics, no ads.",
+  pricing:"Pricing", p_free_s:"to start", p_free:"Download free. Your first 3 dives to SSI are free, so you can see it works with your own logbook.",
+  p_once_s:"once, no subscription", p_once:"Unlock unlimited dives with a single in-app purchase. Bought on the platform you use; each store keeps its own purchases.",
+  faq:"Questions",
+  q1:"Does it work with my dive computer?",
+  a1:"If it can give you a UDDF or a FIT file, yes: Oceanic+ on Apple Watch, Garmin Descent, Suunto, Shearwater, Subsurface, MacDive, Diving Log and more. The <a href=\"compatibility/\">compatibility list</a> says per computer how sure we are and what data comes across.",
+  q2:"Does SSI mark the dives as computer-verified?",
+  a2:"No. Dives added this way arrive as unconfirmed, exactly like one you type in by hand, and your dive centre can still verify them. For a certification count the centre verifies from your log either way.",
+  q3:"Is this an official SSI product?",
+  a3:"Yes. DiveDrop has been reviewed and approved by SSI and uses SSI's official API. You link it to MySSI yourself, and you can unlink it at any time.",
+  more:"More questions? See the <a href=\"support/\">support page</a>.",
+  chip_new:"New", chip_in:"In SSI", chip_ok:"Synced", chip_skip:"Skipped", mock_pool:"Pool",
+  trust_eu:"Belgian company, under EU law", trust_lock:"Your SSI password never reaches DiveDrop", trust_eye:"No tracking, no ads", trust_shield:"Your data is never sold or shared",
+  changelog:"What's new", press:"Press", compat:"Compatibility", support:"Support", privacy:"Privacy policy", bydev:"By device:", notaff:"Other brand names mentioned are the property of their respective owners"},
+
+ fr: {new12:"Nouveau en 1.2", f5t:"Complétez ce que votre ordinateur ignore", f5d:"Nitrox, volume et matière du bloc, pression de début et de fin, lest, visibilité, température de l'air, note et remarques. À remplir avant l'envoi, ou gaz, bloc et lest d'un geste pour toutes les plongées du séjour.", f6t:"Un oubli ? Mettez à jour dans SSI", f6d:"Vous avez modifié une plongée déjà envoyée avec DiveDrop ? Elle passe en « À mettre à jour ». Un geste et SSI met à jour cette même plongée : même numéro, sans doublon, sans utiliser de plongée gratuite.",
+  by:"une app de Strategea", tag:"Partagez votre export de plongées avec DiveDrop. Votre carnet SSI est à jour. Profil de profondeur inclus.", who:"Pour les plongeurs SSI équipés d'un Garmin Descent, d'un Suunto, d'un Shearwater ou d'Oceanic+ sur Apple Watch, ou qui tiennent leur carnet dans Subsurface, MacDive ou Diving Log.", via:"Connecté à MySSI via l'API officielle de SSI", trial:"3 premières plongées gratuites · ensuite 4,99 € une seule fois · sans abonnement",
+  btn_small_ios:"Télécharger dans l'", btn_small_and:"Disponible sur", btn_small_soon:"En validation, bientôt sur", btn_small_paused:"Temporairement indisponible sur",
+  how_link:"Comment ça marche", how:"Comment ça marche",
+  vid_h:"Voyez-le en 25 secondes", vid_lead:"Complétez ce que votre ordinateur ignore, envoyez-le dans votre carnet, mettez-le à jour ensuite.",
+  vid_play:"Lire la vidéo",
+  src_appstore:"Avis sur l'App Store · plongeur Garmin", src_user:"Utilisateur DiveDrop", rev_prev:"Avis précédent", rev_next:"Avis suivant", rev_label:"Ce que disent les plongeurs",
+  plat_h:"Sur iPhone et sur Android", plat_lead:"Même app, même prix, mêmes plongées dans votre carnet. Tous les ordinateurs pris en charge fonctionnent sur les deux.",
+  ios_h:"iPhone", ios_req:"iOS 17 ou plus récent",
+  ios_p:"Partagez depuis Mail ou Fichiers. L'app n'a même pas besoin de s'ouvrir.",
+  ios_route:"<b>Comment transmettre un fichier :</b> appui long sur le lien dans Mail, ou sur le fichier dans Fichiers, puis Partager… › DiveDrop.",
+  and_h:"Android", and_req:"Android 8.0 ou plus récent",
+  and_p:"Partagez depuis Fichiers, Gmail ou Drive. Deux touches et vos plongées sont dans SSI.",
+  and_route:"<b>Comment transmettre un fichier :</b> depuis Fichiers, Gmail ou Drive, touchez Partager et choisissez DiveDrop. Ou ouvrez le fichier avec DiveDrop.",
+  s1t:"Exportez", s1d:"Dans Oceanic+ : Logbook › Export Dives, et vous recevez un e-mail avec un lien. Garmin, Suunto, Shearwater et Subsurface vous donnent un fichier directement.",
+  s2t:"Partagez avec DiveDrop", s2d:"Partagez le lien ou le fichier avec l'app. DiveDrop télécharge l'export, lit les plongées et les compare avec votre carnet SSI.",
+  s3t:"Envoyez", s3d:"Touchez Envoyer : les plongées manquantes partent vers SSI avec leur profil de profondeur.",
+  s4t:"Comparez", s4d:"Les plongées déjà dans MySSI sont reconnues, même celles saisies à la main avec quelques minutes d'écart. Les trempettes en piscine sont ignorées.",
+  s5t:"Affinez dans l'app", s5d:"Ouvrez DiveDrop pour la courbe de profondeur, les sites de plongée, et pour ignorer ou renvoyer une plongée.",
+  what:"Ce qui entre dans votre carnet", f1t:"Le profil de profondeur complet", f1d:"Chaque échantillon de votre ordinateur : profondeur, température de l'eau, vitesse de remontée et alarmes, pour que la plongée ressemble dans MySSI à une plongée synchronisée depuis un ordinateur.",
+  f2t:"Le bon site de plongée", f2d:"DiveDrop compare votre point de mise à l'eau avec la base SSI de 24 000 sites vérifiés et choisit le plus proche. Modifiable en deux touches.",
+  f3t:"Pas de doublons", f3d:"Votre carnet MySSI existant fait foi. Ce qui y est reste ; les plongées saisies à la main sont reconnues par jour, heure, profondeur et durée.",
+  f4t:"Votre mot de passe reste chez SSI", f4d:"Vous liez DiveDrop dans MySSI même : DiveDrop ne voit jamais votre mot de passe SSI. Un petit relais signe seulement les requêtes vers SSI et ne conserve rien. Ni analytics, ni publicité.",
+  pricing:"Prix", p_free_s:"pour commencer", p_free:"Téléchargement gratuit. Vos 3 premières plongées vers SSI sont offertes, pour vérifier que ça marche avec votre propre carnet.",
+  p_once_s:"une fois, sans abonnement", p_once:"Débloquez les plongées illimitées avec un seul achat intégré. Acheté sur la plateforme que vous utilisez ; chaque store garde ses propres achats.",
+  faq:"Questions",
+  q1:"Est-ce que ça marche avec mon ordinateur ?",
+  a1:"S'il peut produire un fichier UDDF ou FIT, oui : Oceanic+ sur Apple Watch, Garmin Descent, Suunto, Shearwater, Subsurface, MacDive, Diving Log et d'autres. La <a href=\"compatibility/\">liste de compatibilité</a> indique, par ordinateur, notre degré de certitude et les données transmises.",
+  q2:"SSI marque-t-il les plongées comme vérifiées par ordinateur ?",
+  a2:"Non. Les plongées ajoutées ainsi arrivent comme non confirmées, exactement comme une saisie à la main, et votre centre peut toujours les valider. Pour un décompte, le centre valide d'après votre carnet de toute façon.",
+  q3:"Est-ce un produit officiel SSI ?",
+  a3:"Oui. DiveDrop a été examiné et approuvé par SSI et utilise l'API officielle de SSI. Vous le liez vous-même à MySSI et pouvez le délier à tout moment.",
+  more:"D'autres questions\u00a0? Voyez la <a href=\"support/\">page de support</a>.",
+  chip_new:"Nouvelle", chip_in:"Dans SSI", chip_ok:"Synchronisée", chip_skip:"Ignorée (auto)", mock_pool:"Piscine",
+  trust_eu:"Entreprise belge, droit européen", trust_lock:"Votre mot de passe SSI n'arrive jamais chez DiveDrop", trust_eye:"Ni pistage ni publicité", trust_shield:"Vos données ne sont jamais vendues ni partagées",
+  changelog:"Nouveautés", press:"Presse", compat:"Compatibilité", support:"Support", privacy:"Politique de confidentialité", bydev:"Par appareil :", notaff:"Les autres marques citées appartiennent à leurs propriétaires respectifs"},
+
+ nl: {new12:"Nieuw in 1.2", f5t:"Vul aan wat je duikcomputer niet weet", f5d:"Nitrox, inhoud en materiaal van je fles, begin- en einddruk, lood, zicht, luchttemperatuur, score en notities. Vul ze aan vóór je verstuurt, of zet gas, fles en lood in één tik op alle duiken van je trip.", f6t:"Iets vergeten? Werk bij in SSI", f6d:"Een duik aangepast die je al met DiveDrop verstuurde? Die staat dan op Bijwerken. Eén tik en SSI werkt diezelfde duik bij: zelfde duiknummer, geen dubbel, en hij telt niet als gratis duik.",
+  by:"een app van Strategea", tag:"Deel je duik-export met DiveDrop. Je SSI-logboek is bijgewerkt. Met diepteprofiel.", who:"Voor SSI-duikers met een Garmin Descent, Suunto, Shearwater of Oceanic+ op Apple Watch, of met een logboek in Subsurface, MacDive of Diving Log.", via:"Gekoppeld met MySSI via de officiële SSI-API", trial:"Eerste 3 duiken gratis · daarna eenmalig € 4,99 · geen abonnement",
+  btn_small_ios:"Download in de", btn_small_and:"Ontdek het op", btn_small_soon:"In beoordeling, binnenkort op", btn_small_paused:"Tijdelijk niet beschikbaar in",
+  how_link:"Zo werkt het", how:"Zo werkt het",
+  vid_h:"Bekijk het in 25 seconden", vid_lead:"Vul aan wat je duikcomputer niet weet, verstuur het naar je logboek, werk het later bij.",
+  vid_play:"Speel de video af",
+  src_appstore:"Review in de App Store · Garmin-duiker", src_user:"DiveDrop-gebruiker", rev_prev:"Vorige review", rev_next:"Volgende review", rev_label:"Wat duikers zeggen",
+  plat_h:"Op iPhone en op Android", plat_lead:"Dezelfde app, dezelfde prijs, dezelfde duiken in je logboek. Elke ondersteunde computer werkt op allebei.",
+  ios_h:"iPhone", ios_req:"iOS 17 of nieuwer",
+  ios_p:"Deel rechtstreeks vanuit Mail of Bestanden. De app hoeft niet eens open.",
+  ios_route:"<b>Zo geef je een bestand door:</b> druk lang op de downloadlink in Mail, of op het bestand in Bestanden, en kies Deel… › DiveDrop.",
+  and_h:"Android", and_req:"Android 8.0 of nieuwer",
+  and_p:"Deel vanuit Bestanden, Gmail of Drive. Twee tikken en je duiken staan in SSI.",
+  and_route:"<b>Zo geef je een bestand door:</b> vanuit Bestanden, Gmail of Drive tik je op Delen en kies je DiveDrop. Openen met DiveDrop werkt ook.",
+  s1t:"Exporteer", s1d:"In Oceanic+: Logbook › Export Dives, en je krijgt een mail met een downloadlink. Garmin, Suunto, Shearwater en Subsurface geven je meteen een bestand.",
+  s2t:"Deel met DiveDrop", s2d:"Deel de link of het bestand met de app. DiveDrop downloadt de export, leest de duiken en vergelijkt ze met je SSI-logboek.",
+  s3t:"Verstuur", s3d:"Tik op Verstuur en de ontbrekende duiken gaan naar SSI, met diepteprofiel.",
+  s4t:"Vergelijk", s4d:"Duiken die al in MySSI staan worden herkend, ook manueel gelogde met enkele minuten verschil. Zwembad-dips worden overgeslagen.",
+  s5t:"Verfijn in de app", s5d:"Open DiveDrop voor de dieptegrafiek, duikstekken, en om een duik te negeren of opnieuw te versturen.",
+  what:"Wat er in je logboek komt", f1t:"Het volledige diepteprofiel", f1d:"Elke sample van je computer: diepte, watertemperatuur, opstijgsnelheid en opstijgalarmen, zodat de duik er in MySSI uitziet als een gesyncte computerduik.",
+  f2t:"De juiste duikstek", f2d:"DiveDrop legt je instappunt naast SSI's eigen database van 24.000 geverifieerde stekken en kiest de dichtstbijzijnde. Wijzigen kan in twee tikken.",
+  f3t:"Geen dubbels", f3d:"Je bestaande MySSI-logboek is de bron. Wat er al in staat blijft staan; manueel gelogde duiken worden herkend op dag, tijd, diepte en duur.",
+  f4t:"Je wachtwoord blijft bij SSI", f4d:"Je koppelt DiveDrop in MySSI zelf, dus DiveDrop ziet je SSI-wachtwoord nooit. Een kleine doorgeefdienst ondertekent alleen de aanvragen aan SSI en bewaart niets. Geen analytics, geen advertenties.",
+  pricing:"Prijs", p_free_s:"om te starten", p_free:"Gratis downloaden. Je eerste 3 duiken naar SSI zijn gratis, zodat je met je eigen logboek ziet dat het werkt.",
+  p_once_s:"eenmalig, geen abonnement", p_once:"Ontgrendel onbeperkt duiken met één in-app-aankoop. Gekocht op het platform dat je gebruikt; elke winkel houdt zijn eigen aankopen bij.",
+  faq:"Vragen",
+  q1:"Werkt het met mijn duikcomputer?",
+  a1:"Kan die je een UDDF- of FIT-bestand geven, dan ja: Oceanic+ op Apple Watch, Garmin Descent, Suunto, Shearwater, Subsurface, MacDive, Diving Log en meer. De <a href=\"compatibility/\">compatibiliteitslijst</a> toont per computer hoe zeker we zijn en welke gegevens meekomen.",
+  q2:"Markeert SSI de duiken als computer-geverifieerd?",
+  a2:"Nee. Duiken die zo binnenkomen staan als niet bevestigd, net als een duik die je met de hand intikt, en je duikcentrum kan ze nog altijd bevestigen. Voor een duikaantal bevestigt het centrum toch vanuit je eigen logboek.",
+  q3:"Is dit een officieel SSI-product?",
+  a3:"Ja. DiveDrop is door SSI nagekeken en goedgekeurd en gebruikt de officiële API van SSI. Je koppelt de app zelf met MySSI en kan ze altijd ontkoppelen.",
+  more:"Nog vragen? Bekijk de <a href=\"support/\">supportpagina</a>.",
+  chip_new:"Nieuw", chip_in:"In SSI", chip_ok:"Gesynct", chip_skip:"Overgeslagen", mock_pool:"Zwembad",
+  trust_eu:"Belgisch bedrijf, Europees recht", trust_lock:"Je SSI-wachtwoord komt nooit bij DiveDrop", trust_eye:"Geen tracking, geen reclame", trust_shield:"Je gegevens worden nooit verkocht of gedeeld",
+  changelog:"Wat is er nieuw", press:"Pers", compat:"Compatibiliteit", support:"Support", privacy:"Privacybeleid", bydev:"Per toestel:", notaff:"Andere vermelde merknamen zijn eigendom van hun respectieve eigenaars"}
+};
+
+
+// Reviews on the product page. Add new ones at the end; each is shown in quotation marks.
+// `quote` as a string: the reviewer's own words, in the language they wrote (set `lang`).
+// `quote` as an object per language: an anonymised rewording of a real message, faithful to what the
+// person said. `source` picks the caption.
+const REVIEWS = [
+  { source: 'appstore', lang: 'en',
+    quote: "Thank you so much for this useful and user friendly app! No more manual import from Garmin Dive to SSI App thanks to you! … it also imports dive graphics to SSI." },
+  { source: 'user',
+    quote: { en: "Thank you for DiveDrop. I moved dozens of dives into SSI with it, and I'm really glad this is finally possible.",
+             fr: "Merci pour DiveDrop. J'ai transféré des dizaines de plongées dans SSI avec l'app, et je suis vraiment content que ce soit enfin possible.",
+             nl: "Bedankt voor DiveDrop. Ik zette er tientallen duiken mee in SSI, en ik ben echt blij dat dit eindelijk kan." } },
+  { source: 'appstore', lang: 'en',
+    quote: "THANK YOU so much for this!! I did not want to have to type 100+ dives one at a time in the app on my phone. … thank you thank you thank you" },
+];
+function renderReviews(t, lang) {
+  const track = document.getElementById('revTrack');
+  track.innerHTML = REVIEWS.map(r => {
+    const text = typeof r.quote === 'string' ? r.quote : (r.quote[lang] || r.quote.en);
+    const inLang = typeof r.quote === 'string' ? r.lang : (r.quote[lang] ? lang : 'en');
+    const body = `<blockquote lang="${inLang}">&ldquo;${esc(text)}&rdquo;</blockquote>`;
+    const icon = r.source === 'appstore' ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${APPLE_PATH}"/></svg>` : '';
+    return `<figure class="rev">${body}<figcaption>${icon}<span>${esc(t['src_' + r.source] || '')}</span></figcaption></figure>`;
+  }).join('');
+  document.getElementById('revDots').innerHTML = REVIEWS.map(() => '<span></span>').join('');
+  updateReviewNav();
+}
+function updateReviewNav() {
+  const track = document.getElementById('revTrack'), cards = [...track.children];
+  if (!cards.length) return;
+  const w = cards[0].getBoundingClientRect().width + 16;
+  const i = Math.round(track.scrollLeft / w);
+  document.getElementById('revPrev').disabled = track.scrollLeft < 4;
+  document.getElementById('revNext').disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  [...document.getElementById('revDots').children].forEach((d, k) => d.classList.toggle('on', k === Math.min(i, cards.length - 1)));
+  document.querySelector('.rev-nav').hidden = track.scrollWidth <= track.clientWidth + 4;
+}
+function stepReviews(dir) {
+  const track = document.getElementById('revTrack'), card = track.children[0];
+  if (card) track.scrollBy({ left: dir * (card.getBoundingClientRect().width + 16), behavior: 'smooth' });
+}
+
+// "No duplicates" card: a small mock of the dive list with each status the app shows.
+function renderDupMock(t, lang) {
+  const loc = { en: 'en-GB', fr: 'fr-BE', nl: 'nl-BE' }[lang] || 'en-GB';
+  const when = d => new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(d);
+  const num = (v, dec) => new Intl.NumberFormat(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v);
+  const rows = [
+    [new Date(2026, 7, 22, 14, 22), num(8.2, 1) + ' m · 49 min', 'new', t.chip_new, ''],
+    [new Date(2026, 7, 13, 20, 0), num(8.1, 1) + ' m · 26 min', 'in', t.chip_in, '±6 min'],
+    [new Date(2026, 7, 19, 19, 53), num(14.7, 1) + ' m · 48 min', 'ok', t.chip_ok, ''],
+    [new Date(2026, 7, 2, 11, 5), t.mock_pool + ' · ' + num(3.4, 1) + ' m · 4 min', 'skip', t.chip_skip, ''],
+  ];
+  document.getElementById('dupMock').innerHTML = rows.map(([d, meta, cls, label, extra]) =>
+    `<div class="row${cls === 'skip' ? ' dim' : ''}"><span><b>${esc(when(d))}</b><small>${esc(meta)}</small></span>` +
+    `<span class="chip-wrap"><span class="chip ${cls}">${esc(label)}</span>${extra ? `<i>${esc(extra)}</i>` : ''}</span></div>`).join('');
+}
+
+// These sentences carry our own markup (links, bold); everything else is inserted as plain text.
+const HTML_KEYS = new Set(['ios_route', 'and_route', 'faq_more', 'a1']);
+
+function apply(lang){
+  const t = T[lang] || T.en;
+  t.faq_more = t.more;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = t[el.dataset.i18n] ?? '';
+    if (HTML_KEYS.has(el.dataset.i18n)) el.innerHTML = v; else el.textContent = v;
+  });
+  document.getElementById('heroStores').innerHTML = storeButtons(t, 'both');
+  
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nAria] || ''));
+  renderReviews(t, lang);
+  renderDupMock(t, lang);
+  // Images marked data-l3 exist in en, fr and nl (1.2 screens); the older ones only in en and nl.
+  const l2 = lang === 'nl' ? 'nl' : 'en', l3 = lang === 'nl' || lang === 'fr' ? lang : 'en';
+  document.querySelectorAll('[data-feat]').forEach(img => { img.src = '../img/' + (img.hasAttribute('data-l3') ? l3 : l2) + '-feat-' + img.dataset.feat + '.jpg'; });
+  document.getElementById('iosStore').innerHTML = storeButtons(t, 'ios');
+  document.getElementById('andStore').innerHTML = storeButtons(t, 'and');
+  document.querySelectorAll('[data-shot]').forEach(img => { img.src = '../img/' + (img.hasAttribute('data-l3') ? l3 + '-' + img.dataset.shot + '.jpg' : l2 + '-' + img.dataset.shot + '.png'); });
+}
+// Each language has its own address (/, /fr/, /nl/); the page's <html lang> says which one this is.
+apply(document.documentElement.lang || 'en');
+document.getElementById('revPrev').addEventListener('click', () => stepReviews(-1));
+document.getElementById('revNext').addEventListener('click', () => stepReviews(1));
+document.getElementById('revTrack').addEventListener('scroll', updateReviewNav, { passive: true });
+window.addEventListener('resize', updateReviewNav);
+
+// We host the film ourselves: nothing loads until someone presses play, and then it is our own file.
+document.getElementById('vidPlay').addEventListener('click', () => {
+  let small = window.innerWidth < 900;
+  try { small = small || navigator.connection.saveData === true; } catch (e) {}
+  const src = '../video/divedrop-1.2' + (small ? '-720' : '') + '.mp4';
+  const v = document.createElement('video');
+  v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+  v.setAttribute('poster', '../img/video-still-12.jpg');
+  const box = document.getElementById('videobox');
+  box.innerHTML = ''; box.appendChild(v);
+});
+</script>
+</body></html>

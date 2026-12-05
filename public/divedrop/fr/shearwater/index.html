@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shearwater vers le carnet SSI – DiveDrop | Strategea</title>
+<meta name="description" content="Exportez en UDDF depuis Shearwater Cloud et DiveDrop ajoute les plongées manquantes à votre carnet MySSI : profil de profondeur, température de l'eau et pression du bloc. Confirmé sur Perdix, Perdix 2, Petrel 3 et Peregrine TX.">
+<meta property="og:title" content="Vos plongées Shearwater dans votre carnet SSI">
+<meta property="og:description" content="Exportez en UDDF depuis Shearwater Cloud, partagez avec DiveDrop, et les plongées manquantes arrivent dans votre carnet MySSI.">
+<link rel="canonical" href="https://divedrop.app/fr/shearwater/">
+<link rel="alternate" hreflang="en" href="https://divedrop.app/shearwater/">
+<link rel="alternate" hreflang="fr" href="https://divedrop.app/fr/shearwater/">
+<link rel="alternate" hreflang="nl" href="https://divedrop.app/nl/shearwater/">
+<link rel="alternate" hreflang="x-default" href="https://divedrop.app/shearwater/">
+<meta property="og:url" content="https://divedrop.app/fr/shearwater/">
+<meta property="og:image" content="https://divedrop.app/img/icon.png">
+<link rel="icon" href="../../img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&amp;family=Outfit:wght@300;400;600;800&amp;display=swap">
+<style>
+  :root{
+    --bg-color:#f9f9fb;--text-primary:#111827;--text-secondary:#4b5563;--muted:#9099a8;
+    --accent-1:#54b3d6;--accent-2:#2a5a8a;--card-bg:#fff;
+    --ok:#0f7b4f;--ok-bg:#e6f5ee;--maybe:#8a5a12;--maybe-bg:#fdf2e0;--via:#2a5a8a;--via-bg:#e9f0f7;
+    --line:rgba(17,24,39,.08);--shadow:0 10px 30px -8px rgba(17,24,39,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Outfit','Montserrat',sans-serif;background:var(--bg-color);color:var(--text-primary);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--accent-2)}
+  .wrap{max-width:1000px;margin:0 auto;padding:4rem 1.25rem 3rem}
+  .lang-toggle{position:absolute;top:2rem;right:2rem;display:flex;background:var(--card-bg);border-radius:50px;box-shadow:0 4px 6px -1px rgba(0,0,0,.05);padding:.25rem;z-index:10}
+  .lang-toggle a{display:block;text-decoration:none;background:transparent;border:0;padding:.5rem 1rem;font-family:inherit;font-weight:600;font-size:.9rem;color:var(--text-secondary);border-radius:50px;cursor:pointer;transition:all .3s}
+  .lang-toggle a.active{background:var(--text-primary);color:#fff}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:600;color:var(--text-secondary);font-size:.9rem;text-decoration:none;margin-bottom:2.5rem}
+  .brand img{height:30px}
+
+  .crumb{font-size:.88rem;color:var(--muted);margin-bottom:.9rem}
+  .crumb a{color:var(--text-secondary);text-decoration:none;font-weight:500}
+  .crumb a:hover{color:var(--accent-2);text-decoration:underline}
+  h1{font-size:2.7rem;font-weight:800;letter-spacing:-.025em;line-height:1.06;margin-bottom:.9rem;text-wrap:balance;max-width:22ch}
+  .tag{font-size:1.15rem;color:var(--text-secondary);font-weight:300;max-width:60ch;line-height:1.55;margin-bottom:1.4rem}
+  .via{font-size:.85rem;color:var(--muted);margin-bottom:1rem}
+  .trial{margin-top:.8rem;font-size:.92rem;font-weight:500;color:var(--text-secondary)}
+
+  .stores{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+  .store{display:inline-flex;align-items:center;gap:.7rem;background:var(--text-primary);color:#fff;text-decoration:none;padding:.7rem 1.25rem;border-radius:14px;transition:transform .3s,box-shadow .3s}
+  .store:hover{transform:translateY(-2px);box-shadow:0 10px 25px -5px rgba(0,0,0,.25)}
+  .store svg{width:22px;height:22px;flex:none;fill:currentColor}
+  .store b{display:block;font-size:1rem;font-weight:700;line-height:1.15}
+  .store small{display:block;font-size:.7rem;font-weight:400;opacity:.75;letter-spacing:.02em}
+
+  h2.sec{font-size:1.45rem;font-weight:700;margin:3.25rem 0 1rem;letter-spacing:-.01em}
+  .lead{color:var(--text-secondary);line-height:1.6;max-width:68ch;margin:-.4rem 0 1.4rem}
+
+  .flow{background:var(--card-bg);border-radius:24px;padding:2rem 1.9rem 1.6rem;box-shadow:0 10px 30px -5px rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.02)}
+  .flow ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;margin:0;padding:0}
+  .flow li{position:relative}
+  .flow li:not(:last-child)::after{content:"";position:absolute;top:17px;left:46px;right:calc(-1.6rem + 8px);height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent-1),rgba(84,179,214,.25))}
+  .flow .n{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#fff;font-weight:700;font-size:.95rem;margin-bottom:.9rem;position:relative;z-index:1}
+  .flow h3{font-size:1.05rem;font-weight:600;margin-bottom:.4rem}
+  .flow li p{color:var(--text-secondary);font-size:.92rem;line-height:1.55}
+  .flow .note{display:flex;gap:.7rem;align-items:flex-start;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--text-secondary);font-size:.92rem;line-height:1.55}
+  .flow .note svg{width:20px;height:20px;flex:none;margin-top:.1rem;fill:none;stroke:var(--accent-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .flow .note b{color:var(--text-primary);font-weight:600}
+
+  .aside{margin-top:1.1rem;background:var(--via-bg);border-radius:18px;padding:1.2rem 1.4rem;color:var(--text-secondary);line-height:1.6}
+  .aside h3{font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:.3rem}
+  .aside p{max-width:70ch}
+
+  .pill{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .8rem;border-radius:50px;font-size:.79rem;font-weight:600;white-space:nowrap;line-height:1.35}
+  .pill.ok{background:var(--ok-bg);color:var(--ok)}
+  .pill.via{background:var(--via-bg);color:var(--via)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.1rem}
+  .dev{container-type:inline-size;background:var(--card-bg);border-radius:22px;padding:1.4rem 1.5rem;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;gap:.85rem;min-width:0}
+  .dev h3{font-size:1.05rem;font-weight:700;line-height:1.25}
+  .dev header.dh{display:flex;justify-content:flex-start;align-items:flex-start;gap:.8rem}
+  .dt{display:grid;gap:.4rem;justify-items:start;min-width:0}
+  .dicon{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(84,179,214,.12)}
+  .dicon.via{background:rgba(17,24,39,.05)}
+  .dicon svg{width:24px;height:24px;fill:none;stroke:var(--accent-2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .dicon.via svg{stroke:var(--text-secondary)}
+  @container (max-width:380px){.dev .fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .mods{display:grid;gap:.45rem;margin-top:-.25rem}
+  .mods .sw{color:var(--muted);font-size:.86rem;line-height:1.45}
+  .mrow{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem}
+  .mlab{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-right:.25rem}
+  .mchip{font-size:.8rem;line-height:1.3;padding:.18rem .55rem;border-radius:50px;white-space:nowrap}
+  .mchip.t{background:var(--ok-bg);color:var(--ok);font-weight:600}
+  .mchip.e{border:1px dashed rgba(17,24,39,.22);color:var(--text-secondary)}
+  .route{color:var(--text-secondary);font-size:.92rem;line-height:1.55}
+  .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;border-top:1px solid var(--line);padding-top:.85rem}
+  .f{display:flex;align-items:center;gap:.4rem;min-width:0;font-size:.82rem;color:var(--text-secondary);line-height:1.3}
+  .f i{width:17px;height:17px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:.68rem;font-weight:800;font-style:normal}
+  .f.y i{background:var(--ok-bg);color:var(--ok)}
+  .f.y{color:var(--text-primary);font-weight:500}
+  .f.n i{background:#eef0f3;color:var(--muted)}
+  .f.n{color:var(--muted)}
+  .f.u i{background:var(--maybe-bg);color:var(--maybe)}
+  .dev .note{font-size:.88rem;color:var(--text-secondary);line-height:1.55;border-left:3px solid var(--line);padding-left:.8rem}
+
+  .rev{margin:1.6rem 0 0;background:var(--card-bg);border-radius:22px;padding:1.6rem 1.7rem;border:1px solid rgba(0,0,0,.03);box-shadow:0 10px 30px -8px rgba(0,0,0,.06);max-width:40rem}
+  .rev blockquote{margin:0;font-size:1.15rem;font-weight:300;line-height:1.55;color:var(--text-primary);text-wrap:pretty}
+  .rev figcaption{margin-top:.9rem;display:flex;align-items:center;gap:.45rem;font-size:.85rem;font-weight:500;color:var(--muted)}
+  .rev figcaption svg{width:15px;height:15px;fill:currentColor}
+
+  .faq details{background:var(--card-bg);border-radius:16px;padding:1rem 1.25rem;margin-bottom:.6rem;border:1px solid rgba(0,0,0,.03)}
+  .faq summary{cursor:pointer;font-weight:600}
+  .faq p{color:var(--text-secondary);margin-top:.5rem;line-height:1.6}
+
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.1rem}
+  .card{background:var(--card-bg);border-radius:22px;padding:1.6rem;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .card h3{font-size:1.02rem;font-weight:700;margin-bottom:.5rem}
+  .card p{color:var(--text-secondary);line-height:1.6}
+  .card .go{display:inline-block;margin-top:.8rem;font-weight:600}
+  .others{margin-top:1.6rem;color:var(--text-secondary);line-height:1.8}
+  .others a{font-weight:500}
+  @media (max-width:760px){h1{font-size:2.1rem}.lang-toggle{top:1rem;right:1rem}.wrap{padding-top:5rem}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .flow{padding:1.6rem 1.3rem 1.3rem}.flow ol{grid-template-columns:1fr;gap:1.4rem}.flow li{padding-left:52px}.flow .n{position:absolute;left:0;top:0;margin:0}
+    .flow li:not(:last-child)::after{top:42px;left:16px;right:auto;bottom:calc(-1.4rem + 6px);width:2px;height:auto;background:linear-gradient(180deg,var(--accent-1),rgba(84,179,214,.25))}}
+</style>
+</head>
+<body>
+<div class="lang-toggle" aria-label="Language"><a href="../../shearwater/" lang="en" hreflang="en">EN</a><a href="./" lang="fr" hreflang="fr" class="active" aria-current="page">FR</a><a href="../../nl/shearwater/" lang="nl" hreflang="nl">NL</a></div>
+<script src="../../nav.js"></script>
+<main class="wrap">
+  <a class="brand" href="../"><img src="../../img/strategea.svg" alt="Strategea"> <span data-i18n="back">retour à DiveDrop</span></a>
+
+  <p class="crumb"><a href="../compatibility/" data-i18n="crumb">Compatibilité</a> <span aria-hidden="true">›</span> Shearwater</p>
+  <h1 data-i18n="h1">Vos plongées Shearwater dans votre carnet SSI</h1>
+  <p class="tag" data-i18n="tag">Exportez en UDDF depuis Shearwater Cloud, partagez le fichier avec DiveDrop, et les plongées manquantes partent vers MySSI avec leur profil de profondeur, la température de l'eau et la pression du bloc. Circuit ouvert et recycleur, trimix compris.</p>
+  <p class="via" data-i18n="via">Connecté à MySSI via l'API officielle de SSI</p>
+  <div class="stores"><a class="store" href="https://apps.apple.com/app/id6810127854"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"></path></svg><span><small data-i18n="btn_small_ios">Télécharger dans l'</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=be.strategea.divedrop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.207 12zM5.864 2.658 16.802 8.99l-2.303 2.303z"></path></svg><span><small data-i18n="btn_small_and">Disponible sur</small><b>Google Play</b></span></a></div>
+  <p class="trial" data-i18n="trial">3 premières plongées gratuites · ensuite 4,99 € une seule fois · sans abonnement</p>
+
+  <h2 class="sec" data-i18n="steps_h">Pas à pas</h2>
+  <div class="flow">
+    <ol><li><span class="n">1</span><h3 data-i18n="s1t">Exportez depuis Shearwater Cloud</h3><p data-i18n="s1d">Ouvrez Shearwater Cloud sur votre ordinateur, sélectionnez vos plongées et choisissez Export › UDDF.</p></li><li><span class="n">2</span><h3 data-i18n="s2t">Partagez avec DiveDrop</h3><p data-i18n="s2d">Faites parvenir le fichier .uddf sur votre téléphone, par exemple via Fichiers, Gmail ou Drive, et partagez-le avec l'app.</p></li><li><span class="n">3</span><h3 data-i18n="cmp_t">Comparez</h3><p data-i18n="cmp_d">Les plongées déjà dans MySSI sont reconnues, même celles saisies à la main avec quelques minutes d'écart. Les trempettes en piscine sont ignorées.</p></li><li><span class="n">4</span><h3 data-i18n="send_t">Envoyez</h3><p data-i18n="send_d">Touchez Envoyer : les plongées manquantes partent vers SSI avec leur profil de profondeur.</p></li></ol>
+    <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"></path></svg><span data-i18n="note"><b>Comment transmettre un fichier :</b> sur iPhone, appui long sur le fichier dans Fichiers, puis Partager… › DiveDrop. Sur Android, depuis Fichiers, Gmail ou Drive, touchez Partager et choisissez DiveDrop, ou ouvrez le fichier avec DiveDrop.</span></p>
+  </div>
+  
+
+  <h2 class="sec" data-i18n="data_h">Ce qui arrive dans votre carnet SSI</h2>
+  <p class="lead" data-i18n="data_lead">Construit à partir d'imports réels, pas de fiches techniques. Une coche, nous l'avons vue sortir d'un vrai fichier de cet appareil ; un tiret, l'export ne la contient pas ; un point d'interrogation est un trou assumé.</p>
+  <div class="cards"><article class="dev"><header class="dh"><span class="dicon ok"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="10" rx="2.6"></rect><rect x="6.5" y="9.4" width="11" height="5.2" rx="1"></rect><path d="M8.5 7V4M15.5 7V4M8.5 17v3M15.5 17v3"></path></svg></span><div class="dt"><h3>Shearwater Cloud</h3><span class="pill ok" data-i18n="lg_ok">Confirmé avec de vraies plongées</span></div></header><div class="mods"><div class="mrow"><span class="mlab" data-i18n="m_tested">Testé</span><span class="mchip t">Perdix</span><span class="mchip t">Perdix 2</span><span class="mchip t">Petrel 3</span><span class="mchip t">Peregrine TX</span></div><div class="mrow"><span class="mlab" data-i18n="m_expected">Devrait fonctionner</span><span class="mchip e">Peregrine</span><span class="mchip e">Teric</span><span class="mchip e">Tern</span></div></div><p class="route" data-i18n="shearwater_route">Shearwater Cloud sur ordinateur › sélectionnez vos plongées › Export › UDDF.</p><div class="fields"><span class="f y"><i aria-hidden="true">✓</i><span data-i18n="f_profile">Profil de profondeur</span></span><span class="f y"><i aria-hidden="true">✓</i><span data-i18n="f_temp">Température de l'eau</span></span><span class="f y"><i aria-hidden="true">✓</i><span data-i18n="f_pressure">Pression du bloc</span></span><span class="f n"><i aria-hidden="true">–</i><span data-i18n="f_gps">Position GPS</span></span><span class="f u"><i aria-hidden="true">?</i><span data-i18n="f_weight">Lestage</span></span><span class="f u"><i aria-hidden="true">?</i><span data-i18n="f_rating">Note</span></span></div><p class="note" data-i18n="shearwater_note">Confirmé sur neuf vrais exports Shearwater Cloud : Perdix, Perdix 2, Petrel 3 et Peregrine TX, circuit ouvert et recycleur, trimix compris. Les meilleures données d'air du lot : avec un émetteur, le fichier contient la pression échantillon par échantillon, pas seulement début et fin, et DiveDrop envoie le tout. SSI conserve à coup sûr la pression de début et de fin ; s'il garde aussi la courbe complète, nous le vérifions encore. Pas de GPS dans ces ordinateurs, DiveDrop vous demande donc le site.</p></article></div>
+  
+
+  <h2 class="sec" data-i18n="faq_h">Questions</h2>
+  <div class="faq"><details><summary data-i18n="q1">Pourquoi DiveDrop me demande-t-il le site ?</summary><p data-i18n="a1">Les ordinateurs Shearwater n'ont pas de GPS, l'export ne contient donc aucune position. DiveDrop vous demande de choisir le site dans la liste de SSI, avec recherche.</p></details><details><summary data-i18n="q2">La courbe de pression complète arrive-t-elle chez SSI ?</summary><p data-i18n="a2">Avec un émetteur, le fichier Shearwater contient la pression échantillon par échantillon, pas seulement début et fin, et DiveDrop envoie le tout. SSI conserve à coup sûr la pression de début et de fin ; s'il garde aussi la courbe complète, nous le vérifions encore.</p></details><details><summary data-i18n="q3">Les plongées recycleur et trimix passent-elles ?</summary><p data-i18n="a3">Oui. DiveDrop est confirmé sur de vrais exports Shearwater Cloud, circuit ouvert et recycleur, trimix compris. Pour une plongée à plusieurs blocs, le premier bloc entre dans votre carnet.</p></details><details><summary data-i18n="q4">SSI marque-t-il les plongées comme vérifiées par ordinateur ?</summary><p data-i18n="a4">Non. Les plongées ajoutées ainsi arrivent comme non confirmées, exactement comme une saisie à la main, et votre centre peut toujours les valider. Pour un décompte, le centre valide d'après votre carnet de toute façon.</p></details></div>
+
+  <h2 class="sec" data-i18n="more_h">Plus d'aide</h2>
+  <div class="grid2">
+    <div class="card"><h3 data-i18n="c1t">Liste de compatibilité complète</h3><p data-i18n="c1d">Toutes les sources que DiveDrop lit, notre degré de certitude par ordinateur, et les données qui survivent au voyage vers votre carnet SSI.</p><a class="go" href="../compatibility/" data-i18n="c1a">Voir la liste</a></div>
+    <div class="card"><h3 data-i18n="c2t">Support</h3><p data-i18n="c2d">Quelque chose ne fonctionne pas, ou un fichier que DiveDrop ne lit pas ? Écrivez-nous ; nous répondons généralement sous deux jours ouvrés.</p><a class="go" href="../support/" data-i18n="c2a">Aller au support</a></div>
+  </div>
+  <p class="others"><span data-i18n="others">Autres ordinateurs et apps :</span> <a href="../garmin/">Garmin</a> • <a href="../suunto/">Suunto</a> • <a href="../oceanic-plus/">Oceanic+</a> • <a href="../uddf/">Subsurface, MacDive, Diving Log</a></p>
+
+</main>
+<footer class="ddfoot"><div class="ddfoot-in"><div class="ddfoot-brand"><a class="ddfoot-logo" href="../"><img src="../../img/icon.png" alt="" width="34" height="34"><span>DiveDrop</span></a><p>Les exports de votre ordinateur de plongée, directement dans votre carnet SSI. Pour iPhone et Android.</p><p class="ddfoot-stores"><a href="https://apps.apple.com/app/id6810127854">App Store</a><a href="https://play.google.com/store/apps/details?id=be.strategea.divedrop">Google Play</a></p></div><nav class="ddfoot-cols" aria-label="Pied de page"><div><p class="ddfoot-h">L'app</p><ul><li><a href="../#download">Télécharger</a></li><li><a href="../changelog/">Nouveautés</a></li><li><a href="../compatibility/">Compatibilité</a></li><li><a href="../press/">Kit presse</a></li></ul></div><div><p class="ddfoot-h">Ordinateurs de plongée</p><ul><li><a href="../oceanic-plus/">Oceanic+ (Apple Watch)</a></li><li><a href="../garmin/">Garmin Descent</a></li><li><a href="./">Shearwater</a></li><li><a href="../suunto/">Suunto</a></li><li><a href="../uddf/">Subsurface, MacDive, Diving Log</a></li></ul></div><div><p class="ddfoot-h">Aide</p><ul><li><a href="../support/">Support</a></li><li><a href="mailto:support@divedrop.app">support@divedrop.app</a></li><li><a href="../../privacy/#francais">Politique de confidentialité</a></li></ul></div></nav></div><div class="ddfoot-bottom"><span>© 2026 DIEP CLOUD BV · Pannenhuisstraat 9, 8900 Ieper · TVA BE 1038.498.133</span><span class="ddfoot-acc"><img src="../../img/ssi-logo.svg" alt="SSI" width="26" height="14"> SSI Accredited App Developer</span><span class="ddfoot-lang"><a href="../../shearwater/" lang="en" hreflang="en">EN</a><a href="./" lang="fr" hreflang="fr" aria-current="page">FR</a><a href="../../nl/shearwater/" lang="nl" hreflang="nl">NL</a></span><p class="ddfoot-note">Les autres marques citées appartiennent à leurs propriétaires respectifs.</p></div></footer>
+<script>
+// The English text sits in the HTML itself, so search engines read it without running this script.
+// FR and NL are swapped in from here; the English is read back from the page on first run.
+// Every value is our own text and may carry our own markup (links, bold).
+const T = {
+ "fr": {
+  "back": "retour à DiveDrop",
+  "crumb": "Compatibilité",
+  "h1": "Vos plongées Shearwater dans votre carnet SSI",
+  "tag": "Exportez en UDDF depuis Shearwater Cloud, partagez le fichier avec DiveDrop, et les plongées manquantes partent vers MySSI avec leur profil de profondeur, la température de l'eau et la pression du bloc. Circuit ouvert et recycleur, trimix compris.",
+  "via": "Connecté à MySSI via l'API officielle de SSI",
+  "btn_small_ios": "Télécharger dans l'",
+  "btn_small_and": "Disponible sur",
+  "trial": "3 premières plongées gratuites · ensuite 4,99 € une seule fois · sans abonnement",
+  "steps_h": "Pas à pas",
+  "s1t": "Exportez depuis Shearwater Cloud",
+  "s1d": "Ouvrez Shearwater Cloud sur votre ordinateur, sélectionnez vos plongées et choisissez Export › UDDF.",
+  "s2t": "Partagez avec DiveDrop",
+  "s2d": "Faites parvenir le fichier .uddf sur votre téléphone, par exemple via Fichiers, Gmail ou Drive, et partagez-le avec l'app.",
+  "cmp_t": "Comparez",
+  "cmp_d": "Les plongées déjà dans MySSI sont reconnues, même celles saisies à la main avec quelques minutes d'écart. Les trempettes en piscine sont ignorées.",
+  "send_t": "Envoyez",
+  "send_d": "Touchez Envoyer : les plongées manquantes partent vers SSI avec leur profil de profondeur.",
+  "note": "<b>Comment transmettre un fichier :</b> sur iPhone, appui long sur le fichier dans Fichiers, puis Partager… › DiveDrop. Sur Android, depuis Fichiers, Gmail ou Drive, touchez Partager et choisissez DiveDrop, ou ouvrez le fichier avec DiveDrop.",
+  "data_h": "Ce qui arrive dans votre carnet SSI",
+  "data_lead": "Construit à partir d'imports réels, pas de fiches techniques. Une coche, nous l'avons vue sortir d'un vrai fichier de cet appareil ; un tiret, l'export ne la contient pas ; un point d'interrogation est un trou assumé.",
+  "lg_ok": "Confirmé avec de vraies plongées",
+  "m_tested": "Testé",
+  "m_expected": "Devrait fonctionner",
+  "shearwater_route": "Shearwater Cloud sur ordinateur › sélectionnez vos plongées › Export › UDDF.",
+  "f_profile": "Profil de profondeur",
+  "f_temp": "Température de l'eau",
+  "f_pressure": "Pression du bloc",
+  "f_gps": "Position GPS",
+  "f_weight": "Lestage",
+  "f_rating": "Note",
+  "shearwater_note": "Confirmé sur neuf vrais exports Shearwater Cloud : Perdix, Perdix 2, Petrel 3 et Peregrine TX, circuit ouvert et recycleur, trimix compris. Les meilleures données d'air du lot : avec un émetteur, le fichier contient la pression échantillon par échantillon, pas seulement début et fin, et DiveDrop envoie le tout. SSI conserve à coup sûr la pression de début et de fin ; s'il garde aussi la courbe complète, nous le vérifions encore. Pas de GPS dans ces ordinateurs, DiveDrop vous demande donc le site.",
+  "faq_h": "Questions",
+  "q1": "Pourquoi DiveDrop me demande-t-il le site ?",
+  "a1": "Les ordinateurs Shearwater n'ont pas de GPS, l'export ne contient donc aucune position. DiveDrop vous demande de choisir le site dans la liste de SSI, avec recherche.",
+  "q2": "La courbe de pression complète arrive-t-elle chez SSI ?",
+  "a2": "Avec un émetteur, le fichier Shearwater contient la pression échantillon par échantillon, pas seulement début et fin, et DiveDrop envoie le tout. SSI conserve à coup sûr la pression de début et de fin ; s'il garde aussi la courbe complète, nous le vérifions encore.",
+  "q3": "Les plongées recycleur et trimix passent-elles ?",
+  "a3": "Oui. DiveDrop est confirmé sur de vrais exports Shearwater Cloud, circuit ouvert et recycleur, trimix compris. Pour une plongée à plusieurs blocs, le premier bloc entre dans votre carnet.",
+  "q4": "SSI marque-t-il les plongées comme vérifiées par ordinateur ?",
+  "a4": "Non. Les plongées ajoutées ainsi arrivent comme non confirmées, exactement comme une saisie à la main, et votre centre peut toujours les valider. Pour un décompte, le centre valide d'après votre carnet de toute façon.",
+  "more_h": "Plus d'aide",
+  "c1t": "Liste de compatibilité complète",
+  "c1d": "Toutes les sources que DiveDrop lit, notre degré de certitude par ordinateur, et les données qui survivent au voyage vers votre carnet SSI.",
+  "c1a": "Voir la liste",
+  "c2t": "Support",
+  "c2d": "Quelque chose ne fonctionne pas, ou un fichier que DiveDrop ne lit pas ? Écrivez-nous ; nous répondons généralement sous deux jours ouvrés.",
+  "c2a": "Aller au support",
+  "others": "Autres ordinateurs et apps :",
+  "f_home": "DiveDrop",
+  "f_compat": "Compatibilité",
+  "f_changelog": "Nouveautés",
+  "f_press": "Presse",
+  "f_support": "Support",
+  "f_privacy": "Politique de confidentialité",
+  "notaff": "Les autres marques citées appartiennent à leurs propriétaires respectifs",
+  "bydev": "Par appareil :"
+ },
+ "nl": {
+  "back": "terug naar DiveDrop",
+  "crumb": "Compatibiliteit",
+  "h1": "Je Shearwater-duiken in je SSI-logboek",
+  "tag": "Exporteer UDDF uit Shearwater Cloud, deel het bestand met DiveDrop, en de ontbrekende duiken gaan naar MySSI met diepteprofiel, watertemperatuur en tankdruk. Open circuit en rebreather, trimix inbegrepen.",
+  "via": "Gekoppeld met MySSI via de officiële SSI-API",
+  "btn_small_ios": "Download in de",
+  "btn_small_and": "Ontdek het op",
+  "trial": "Eerste 3 duiken gratis · daarna eenmalig € 4,99 · geen abonnement",
+  "steps_h": "Stap voor stap",
+  "s1t": "Exporteer uit Shearwater Cloud",
+  "s1d": "Open Shearwater Cloud op je computer, selecteer je duiken en kies Export › UDDF.",
+  "s2t": "Deel met DiveDrop",
+  "s2d": "Zet het .uddf-bestand op je telefoon, bijvoorbeeld via Bestanden, Gmail of Drive, en deel het met de app.",
+  "cmp_t": "Vergelijk",
+  "cmp_d": "Duiken die al in MySSI staan worden herkend, ook manueel gelogde met enkele minuten verschil. Zwembad-dips worden overgeslagen.",
+  "send_t": "Verstuur",
+  "send_d": "Tik op Verstuur en de ontbrekende duiken gaan naar SSI, met diepteprofiel.",
+  "note": "<b>Zo geef je een bestand door:</b> op iPhone druk je lang op het bestand in Bestanden en kies je Deel… › DiveDrop. Op Android tik je vanuit Bestanden, Gmail of Drive op Delen en kies je DiveDrop. Openen met DiveDrop werkt ook.",
+  "data_h": "Wat er in je SSI-logboek komt",
+  "data_lead": "Gebouwd op echte imports, niet op productfiches. Een vinkje hebben we uit een echt bestand van dat toestel zien komen, een streepje betekent dat de export het niet bevat, en een vraagteken is een eerlijk gat.",
+  "lg_ok": "Bevestigd met echte duiken",
+  "m_tested": "Getest",
+  "m_expected": "Verwacht compatibel",
+  "shearwater_route": "Shearwater Cloud op desktop › selecteer je duiken › Export › UDDF.",
+  "f_profile": "Diepteprofiel",
+  "f_temp": "Watertemperatuur",
+  "f_pressure": "Tankdruk",
+  "f_gps": "GPS-positie",
+  "f_weight": "Lood",
+  "f_rating": "Beoordeling",
+  "shearwater_note": "Bevestigd op negen echte Shearwater Cloud-exports: Perdix, Perdix 2, Petrel 3 en Peregrine TX, open circuit en rebreather, trimix inbegrepen. De rijkste luchtdata van allemaal: met een zender bevat het bestand de tankdruk sample per sample, niet alleen begin en eind, en DiveDrop stuurt alles mee. SSI bewaart zeker de begin- en einddruk; of het ook de volledige curve bijhoudt, zoeken we nog uit. Geen GPS in deze computers, dus DiveDrop vraagt je de stek te kiezen.",
+  "faq_h": "Vragen",
+  "q1": "Waarom vraagt DiveDrop me naar de duikstek?",
+  "a1": "Shearwater-computers hebben geen GPS, dus de export draagt geen positie. DiveDrop vraagt je de stek te kiezen uit SSI's eigen stekkenlijst, met zoeken.",
+  "q2": "Komt de volledige tankdrukcurve in SSI?",
+  "a2": "Met een zender bevat het Shearwater-bestand de tankdruk sample per sample, niet alleen begin en eind, en DiveDrop stuurt alles mee. SSI bewaart zeker de begin- en einddruk; of het ook de volledige curve bijhoudt, zoeken we nog uit.",
+  "q3": "Werken rebreather- en trimixduiken?",
+  "a3": "Ja. DiveDrop is bevestigd op echte Shearwater Cloud-exports, open circuit en rebreather, trimix inbegrepen. Bij een duik met meerdere flessen gaat de eerste fles in je logboek.",
+  "q4": "Markeert SSI de duiken als computer-geverifieerd?",
+  "a4": "Nee. Duiken die zo binnenkomen staan als niet bevestigd, net als een duik die je met de hand intikt, en je duikcentrum kan ze nog altijd bevestigen. Voor een duikaantal bevestigt het centrum toch vanuit je eigen logboek.",
+  "more_h": "Meer hulp",
+  "c1t": "Volledige compatibiliteitslijst",
+  "c1d": "Elke bron die DiveDrop leest, hoe zeker we zijn per computer, en welke gegevens de reis naar je SSI-logboek overleven.",
+  "c1a": "Bekijk de lijst",
+  "c2t": "Support",
+  "c2d": "Werkt iets niet, of een bestand dat DiveDrop niet leest? Schrijf ons; we antwoorden meestal binnen twee werkdagen.",
+  "c2a": "Naar support",
+  "others": "Andere duikcomputers en apps:",
+  "f_home": "DiveDrop",
+  "f_compat": "Compatibiliteit",
+  "f_changelog": "Wat is er nieuw",
+  "f_press": "Pers",
+  "f_support": "Support",
+  "f_privacy": "Privacybeleid",
+  "notaff": "Andere vermelde merknamen zijn eigendom van hun respectieve eigenaars",
+  "bydev": "Per toestel:"
+ }
+};
+T.en = {};
+document.querySelectorAll('[data-i18n]').forEach(el => { T.en[el.dataset.i18n] = el.innerHTML; });
+
+function apply(lang){
+  const t = T[lang] || T.en;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t[el.dataset.i18n] ?? T.en[el.dataset.i18n]; });
+}
+// Each language has its own address (/, /fr/, /nl/); the page's <html lang> says which one this is.
+apply(document.documentElement.lang || 'en');
+</script>
+</body></html>

@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DiveDrop – Changelog | Strategea</title>
 <link rel="canonical" href="https://divedrop.app/changelog/">
+<link rel="alternate" hreflang="en" href="https://divedrop.app/changelog/">
+<link rel="alternate" hreflang="fr" href="https://divedrop.app/fr/changelog/">
+<link rel="alternate" hreflang="nl" href="https://divedrop.app/nl/changelog/">
+<link rel="alternate" hreflang="x-default" href="https://divedrop.app/changelog/">
 <meta name="description" content="What changed in each version of DiveDrop for iPhone and Android.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Outfit:wght@300;400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&amp;family=Outfit:wght@300;400;600;800&amp;display=swap">
 <style>
   :root{--bg-color:#f9f9fb;--text-primary:#111827;--text-secondary:#4b5563;--muted:#9099a8;--accent-1:#54b3d6;--accent-2:#2a5a8a;--card-bg:#fff;--line:rgba(17,24,39,.08)}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -14,8 +17,8 @@
   a{color:var(--accent-2)}
   .wrap{max-width:760px;margin:0 auto;padding:4rem 1.25rem 3rem}
   .lang-toggle{position:absolute;top:2rem;right:2rem;display:flex;background:var(--card-bg);border-radius:50px;box-shadow:0 4px 6px -1px rgba(0,0,0,.05);padding:.25rem;z-index:10}
-  .lang-toggle button{background:transparent;border:0;padding:.5rem 1rem;font-family:inherit;font-weight:600;font-size:.9rem;color:var(--text-secondary);border-radius:50px;cursor:pointer}
-  .lang-toggle button.active{background:var(--text-primary);color:#fff}
+  .lang-toggle a{display:block;text-decoration:none;background:transparent;border:0;padding:.5rem 1rem;font-family:inherit;font-weight:600;font-size:.9rem;color:var(--text-secondary);border-radius:50px;cursor:pointer}
+  .lang-toggle a.active{background:var(--text-primary);color:#fff}
   .brand{display:flex;align-items:center;gap:.6rem;font-weight:600;color:var(--text-secondary);font-size:.9rem;text-decoration:none;margin-bottom:2.5rem}
   .brand .appicon{width:36px;height:36px;border-radius:9px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
   .brand span{color:var(--text-primary);font-size:1.05rem}.brand small{color:var(--text-secondary);font-weight:500;font-size:.85rem;margin-left:.35rem}
@@ -33,64 +36,63 @@
   .rel p{color:var(--text-secondary);line-height:1.65;max-width:62ch}
   .rel p + p{margin-top:.5rem}
   .rel .aside{font-size:.92rem;color:var(--muted)}
-  footer{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--text-secondary);font-size:.85rem;line-height:1.7}
   @media (max-width:560px){.rel{grid-template-columns:1fr}.ver{margin-bottom:.6rem}.lang-toggle{top:1rem;right:1rem}}
 </style>
 </head>
 <body>
-<div class="lang-toggle" aria-label="Language"><button data-lang="en">EN</button><button data-lang="fr">FR</button><button data-lang="nl">NL</button></div>
+<div class="lang-toggle" aria-label="Language"><a href="./" lang="en" hreflang="en" class="active" aria-current="page">EN</a><a href="../fr/changelog/" lang="fr" hreflang="fr">FR</a><a href="../nl/changelog/" lang="nl" hreflang="nl">NL</a></div>
 <script src="../nav.js"></script>
 <main class="wrap">
   <a class="brand" href="../"><img class="appicon" src="../img/icon.png" alt="DiveDrop"> <span>DiveDrop <small>by Strategea</small></span></a>
-  <h1 data-i18n="title"></h1>
-  <p class="intro" data-i18n="intro"></p>
+  <h1 data-i18n="title">What's new in DiveDrop</h1>
+  <p class="intro" data-i18n="intro">Every version of DiveDrop, newest first. The apps update through the App Store and Google Play.</p>
 
   <section class="rel">
     <div class="ver">1.2.0</div>
     <div>
-      <div class="meta"><span class="chip done" data-i18n="released"></span><span class="when" data-i18n="dec"></span><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.207 12zM5.864 2.658 16.802 8.99l-2.303 2.303z"/></svg><span data-i18n="and"></span></span><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg><span data-i18n="ios"></span></span></div>
-      <p data-i18n="n120"></p>
-      <p class="aside" data-i18n="ios120"></p>
+      <div class="meta"><span class="chip done" data-i18n="released">Released</span><span class="when" data-i18n="dec">December 2026</span><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.207 12zM5.864 2.658 16.802 8.99l-2.303 2.303z"></path></svg><span data-i18n="and">Android</span></span><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"></path></svg><span data-i18n="ios">iPhone</span></span></div>
+      <p data-i18n="n120">Add what your dive computer doesn't know before you send: nitrox, tank (size, steel or alu, start and end pressure), weight, visibility, air temperature, rating and notes. Set gas, tank and weight on every new dive of your trip in one tap. Already sent a dive with DiveDrop? Update it in SSI: same dive number, no duplicate, and it doesn't use a free dive. Also: Garmin nitrox is read correctly and the dive-site list loads faster.</p>
+      <p class="aside" data-i18n="ios120">iPhone: in the App Store since 3 December.</p>
     </div>
   </section>
 
   <section class="rel">
     <div class="ver">1.1.0</div>
     <div>
-      <div class="meta"><span class="chip done" data-i18n="released"></span><span class="when" data-i18n="nov"></span><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.207 12zM5.864 2.658 16.802 8.99l-2.303 2.303z"/></svg><span data-i18n="and"></span></span><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg><span data-i18n="ios"></span></span></div>
-      <p data-i18n="n110"></p>
-      <p class="aside" data-i18n="ios110"></p>
+      <div class="meta"><span class="chip done" data-i18n="released">Released</span><span class="when" data-i18n="nov">November 2026</span><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.207 12zM5.864 2.658 16.802 8.99l-2.303 2.303z"></path></svg><span data-i18n="and">Android</span></span><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"></path></svg><span data-i18n="ios">iPhone</span></span></div>
+      <p data-i18n="n110">DiveDrop is back, now using SSI's official API. You link DiveDrop once in MySSI, so you no longer type your SSI password into the app; the old password is removed from your phone. Dive sites now come from SSI's own dive-site list, with search. Unlink at any time under Account, or revoke access in MySSI. Opened the wrong file? Close it with the × button, or cancel a download.</p>
+      <p class="aside" data-i18n="ios110">iPhone: in the App Store since 20 November.</p>
     </div>
   </section>
 
   <section class="rel">
     <div class="ver">1.0.2</div>
     <div>
-      <div class="meta"><span class="chip done" data-i18n="released"></span><span class="when" data-i18n="sep"></span><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg><span data-i18n="ios"></span></span></div>
-      <p data-i18n="n102"></p>
-      <p class="aside" data-i18n="and102"></p>
+      <div class="meta"><span class="chip done" data-i18n="released">Released</span><span class="when" data-i18n="sep">September 2026</span><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"></path></svg><span data-i18n="ios">iPhone</span></span></div>
+      <p data-i18n="n102">Import several files at once: select all your Garmin .fit files in one go, in the file picker or through Share. A dive that appears twice counts once, and a file that can't be read no longer holds up the rest. New under Account: units (metres, bar and °C or feet, psi and °F, following your phone by default) and a way to rate DiveDrop. Long values are no longer cut off.</p>
+      <p class="aside" data-i18n="and102">Android: on Google Play since October 2026.</p>
     </div>
   </section>
 
   <section class="rel">
     <div class="ver">1.0.1</div>
     <div>
-      <div class="meta"><span class="chip done" data-i18n="released"></span><span class="when" data-i18n="sep"></span><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg><span data-i18n="ios"></span></span></div>
-      <p data-i18n="n101"></p>
-      <p class="aside" data-i18n="and101"></p>
+      <div class="meta"><span class="chip done" data-i18n="released">Released</span><span class="when" data-i18n="sep">September 2026</span><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"></path></svg><span data-i18n="ios">iPhone</span></span></div>
+      <p data-i18n="n101">Suunto dive profiles were read incompletely; fixed. Chained Garmin FIT files, rebreather exports and Diving Log exports now import correctly. When a dive has several tanks, the first tank goes into your logbook. Tested against 69 real exports from Garmin, Suunto, Shearwater, Oceanic+ and more.</p>
+      <p class="aside" data-i18n="and101">Android: first release, on Google Play since October 2026.</p>
     </div>
   </section>
 
   <section class="rel">
     <div class="ver">1.0</div>
     <div>
-      <div class="meta"><span class="chip done" data-i18n="released"></span><span class="when" data-i18n="sep"></span><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg><span data-i18n="ios"></span></span></div>
-      <p data-i18n="n10"></p>
+      <div class="meta"><span class="chip done" data-i18n="released">Released</span><span class="when" data-i18n="sep">September 2026</span><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"></path></svg><span data-i18n="ios">iPhone</span></span></div>
+      <p data-i18n="n10">First release. Share a dive export from Oceanic+, Garmin Descent, Suunto, Shearwater or any UDDF file, and DiveDrop adds the dives that are missing to your MySSI logbook, depth profile included. The first three dives are free.</p>
     </div>
   </section>
 
-  <footer>DIEP CLOUD BV, Pannenhuisstraat 9, 8900 Ieper &bull; BTW / VAT: BE 1038.498.133 &bull; <a href="../" data-i18n="back"></a> &bull; <a href="../support/" data-i18n="support"></a> &bull; <a href="../press/" data-i18n="press"></a> &bull; <a href="../privacy/" data-i18n="privacy"></a> &bull; <a href="mailto:support@divedrop.app">support@divedrop.app</a></footer>
 </main>
+<footer class="ddfoot"><div class="ddfoot-in"><div class="ddfoot-brand"><a class="ddfoot-logo" href="../"><img src="../img/icon.png" alt="" width="34" height="34"><span>DiveDrop</span></a><p>Your dive computer's exports, straight into your SSI logbook. For iPhone and Android.</p><p class="ddfoot-stores"><a href="https://apps.apple.com/app/id6810127854">App Store</a><a href="https://play.google.com/store/apps/details?id=be.strategea.divedrop">Google Play</a></p></div><nav class="ddfoot-cols" aria-label="Footer"><div><p class="ddfoot-h">App</p><ul><li><a href="../#download">Download</a></li><li><a href="./">What's new</a></li><li><a href="../compatibility/">Compatibility</a></li><li><a href="../press/">Press kit</a></li></ul></div><div><p class="ddfoot-h">Dive computers</p><ul><li><a href="../oceanic-plus/">Oceanic+ (Apple Watch)</a></li><li><a href="../garmin/">Garmin Descent</a></li><li><a href="../shearwater/">Shearwater</a></li><li><a href="../suunto/">Suunto</a></li><li><a href="../uddf/">Subsurface, MacDive, Diving Log</a></li></ul></div><div><p class="ddfoot-h">Help</p><ul><li><a href="../support/">Support</a></li><li><a href="mailto:support@divedrop.app">support@divedrop.app</a></li><li><a href="../privacy/#english">Privacy policy</a></li></ul></div></nav></div><div class="ddfoot-bottom"><span>© 2026 DIEP CLOUD BV · Pannenhuisstraat 9, 8900 Ieper · VAT BE 1038.498.133</span><span class="ddfoot-acc"><img src="../img/ssi-logo.svg" alt="SSI" width="26" height="14"> SSI Accredited App Developer</span><span class="ddfoot-lang"><a href="./" lang="en" hreflang="en" aria-current="page">EN</a><a href="../fr/changelog/" lang="fr" hreflang="fr">FR</a><a href="../nl/changelog/" lang="nl" hreflang="nl">NL</a></span><p class="ddfoot-note">Other brand names mentioned are the property of their respective owners.</p></div></footer>
 <script>
 const T = {
  "en": {
@@ -172,12 +174,8 @@ const T = {
 function apply(lang){
   const t = T[lang] || T.en; document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n] ?? ''; });
-  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-  try { localStorage.setItem('divedrop.lang', lang); } catch (e) {}
 }
-document.querySelectorAll('.lang-toggle button').forEach(b => b.addEventListener('click', () => apply(b.dataset.lang)));
-let start = 'en'; try { start = localStorage.getItem('divedrop.lang') || (l => l.startsWith('nl') ? 'nl' : l.startsWith('fr') ? 'fr' : 'en')((navigator.language || '').toLowerCase()); } catch (e) {}
-apply(start);
+// Each language has its own address (/, /fr/, /nl/); the page's <html lang> says which one this is.
+apply(document.documentElement.lang || 'en');
 </script>
-</body>
-</html>
+</body></html>

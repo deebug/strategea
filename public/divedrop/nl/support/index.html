@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="nl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiveDrop – Support | Strategea</title>
+<link rel="canonical" href="https://divedrop.app/nl/support/">
+<link rel="alternate" hreflang="en" href="https://divedrop.app/support/">
+<link rel="alternate" hreflang="fr" href="https://divedrop.app/fr/support/">
+<link rel="alternate" hreflang="nl" href="https://divedrop.app/nl/support/">
+<link rel="alternate" hreflang="x-default" href="https://divedrop.app/support/">
+<meta name="description" content="Support voor DiveDrop: vragen, problemen met een export, ideeën voor nieuwe functies.">
+<link rel="icon" href="../../img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&amp;family=Outfit:wght@300;400;600;800&amp;display=swap">
+<style>
+  :root{--bg-color:#f9f9fb;--text-primary:#111827;--text-secondary:#4b5563;--accent-1:#54b3d6;--accent-2:#2a5a8a;--card-bg:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Outfit','Montserrat',sans-serif;background:var(--bg-color);color:var(--text-primary);-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-2)}
+  .wrap{max-width:760px;margin:0 auto;padding:4rem 1.25rem 3rem}
+  .lang-toggle{position:absolute;top:2rem;right:2rem;display:flex;background:var(--card-bg);border-radius:50px;box-shadow:0 4px 6px -1px rgba(0,0,0,.05);padding:.25rem;z-index:10}
+  .lang-toggle a{display:block;text-decoration:none;background:transparent;border:0;padding:.5rem 1rem;font-family:inherit;font-weight:600;font-size:.9rem;color:var(--text-secondary);border-radius:50px;cursor:pointer}
+  .lang-toggle a.active{background:var(--text-primary);color:#fff}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:600;color:var(--text-secondary);font-size:.9rem;text-decoration:none;margin-bottom:2.5rem}
+  .brand .appicon{width:36px;height:36px;border-radius:9px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .brand span{color:var(--text-primary);font-size:1.05rem}.brand small{color:var(--text-secondary);font-weight:500;font-size:.85rem;margin-left:.35rem}
+  h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.5rem}
+  h2{font-size:1.2rem;font-weight:600;margin:2rem 0 .75rem}
+  p,li{color:var(--text-secondary);line-height:1.65}
+  .faq details{background:var(--card-bg);border-radius:16px;padding:1rem 1.25rem;margin-bottom:.6rem;border:1px solid rgba(0,0,0,.03)}
+  .faq summary{cursor:pointer;font-weight:600;color:var(--text-primary)}
+  .faq p{margin-top:.5rem}
+  form{background:var(--card-bg);border-radius:24px;padding:2rem;box-shadow:0 10px 30px -5px rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.02);display:grid;gap:1rem}
+  label{display:grid;gap:.35rem;font-weight:600;font-size:.9rem}
+  input,select,textarea{font:inherit;padding:.7rem .9rem;border:1px solid rgba(0,0,0,.12);border-radius:12px;background:#fff;width:100%}
+  textarea{min-height:140px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-1);border-color:transparent}
+  button.submit{background:var(--text-primary);color:#fff;border:0;padding:.9rem 1.4rem;border-radius:50px;font-weight:600;font-size:1rem;cursor:pointer;justify-self:start}
+  .hp{position:absolute;left:-9999px}
+  .field{display:grid;gap:.35rem}
+  .flabel{font-weight:600;font-size:.9rem}
+  .drop{position:relative;display:grid;justify-items:center;gap:.45rem;text-align:center;padding:1.5rem 1.25rem;border:1.5px dashed rgba(42,90,138,.32);border-radius:16px;background:linear-gradient(180deg,rgba(84,179,214,.06),rgba(84,179,214,.02));transition:border-color .15s,background .15s}
+  .drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
+  .drop:hover,.drop.over{border-color:var(--accent-1);background:rgba(84,179,214,.1)}
+  .drop:focus-within{outline:2px solid var(--accent-1);outline-offset:2px}
+  .drop-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(17,24,39,.08);flex:none}
+  .drop-ic svg{width:22px;height:22px;fill:none;stroke:var(--accent-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .drop-main{font-weight:500;color:var(--text-secondary);font-size:.95rem}
+  .drop-main b{color:var(--accent-2);font-weight:600}
+  .drop small{font-weight:400}
+  @media (hover:none){.drop-or{display:none}}
+  .chosen{display:flex;align-items:center;gap:.8rem;padding:.75rem .8rem;border:1px solid rgba(0,0,0,.1);border-radius:14px;background:#fff}
+  .fmeta{display:grid;gap:.1rem;min-width:0;flex:1}
+  .fmeta b{font-weight:600;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fmeta small{font-variant-numeric:tabular-nums}
+  #fclear{flex:none;width:34px;height:34px;border:0;border-radius:10px;background:transparent;cursor:pointer;display:grid;place-items:center}
+  #fclear:hover{background:rgba(17,24,39,.06)}
+  #fclear svg{width:18px;height:18px;stroke:var(--text-secondary);stroke-width:2;fill:none;stroke-linecap:round}
+  .ferr{color:#b42318;font-size:.88rem;line-height:1.5}
+  small{color:var(--text-secondary)}
+  .more{color:var(--text-secondary);line-height:1.65;margin-top:.9rem}
+  .faqgroup{margin-bottom:1.4rem}
+  .faqgroup h3{display:flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-secondary);margin:0 0 .6rem}
+  .faqgroup h3 svg{width:15px;height:15px;fill:var(--text-secondary)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="lang-toggle" aria-label="Language"><a href="../../support/" lang="en" hreflang="en">EN</a><a href="../../fr/support/" lang="fr" hreflang="fr">FR</a><a href="./" lang="nl" hreflang="nl" class="active" aria-current="page">NL</a></div>
+<script src="../../nav.js"></script>
+<main class="wrap">
+  <a class="brand" href="../"><img class="appicon" src="../../img/icon.png" alt="DiveDrop"> <span>DiveDrop <small>by Strategea</small></span></a>
+  <h1 data-i18n="title">DiveDrop-support</h1>
+  <p data-i18n="intro">Werkt iets niet, of wil je een duikcomputer ondersteund zien? Deze antwoorden gelden voor de iPhone- en de Android-app allebei. Vragen over één platform staan op de <a href="../">DiveDrop-pagina</a>. Kom je er niet uit? Schrijf ons; we antwoorden meestal binnen twee werkdagen.</p>
+
+  <h2 data-i18n="faq">Veelgestelde vragen</h2>
+  <div class="faq">
+    <div class="faqgroup">
+      <h3 data-i18n="g_all">Beide apps</h3>
+      <details><summary data-i18n="q1">Een duik staat op "Lijkt al in SSI" maar ik zie hem niet in MySSI</summary><p data-i18n="a1">DiveDrop vond op dezelfde dag een duik binnen 30 minuten met een gelijkaardige diepte of duur, waarschijnlijk een die je manueel logde. Tik op de duik: is het echt een andere duik, kies dan Toch versturen naar SSI.</p></details>
+      <details><summary data-i18n="q2">Betaal ik twee keer voor iPhone en Android?</summary><p data-i18n="a2">Ja, als je allebei wil gebruiken. Apple en Google houden elk hun eigen aankopen bij en zien die van de ander niet, dus een ontgrendeling kan niet mee. Binnen één platform volgt de aankoop je account naar al je toestellen.</p></details>
+      <details><summary data-i18n="q3">Er gebeurt niets als ik een bestand deel</summary><p data-i18n="a3">Kijk na of het echt een .zip, .uddf of .fit is en of de download klaar is. Opent de app wel maar vindt hij geen duiken, stuur het bestand dan via het formulier hieronder. Meestal is het een formaat dat we nog niet zagen, en zo krijgen we het het snelst ondersteund.</p></details>
+      <details><summary data-i18n="q4">Hoe koppel ik DiveDrop met SSI?</summary><p data-i18n="a4">Open DiveDrop › Account › Koppel met SSI. Je meldt je aan op de MySSI-pagina van SSI en geeft DiveDrop toegang, dus DiveDrop ziet je SSI-wachtwoord nooit. Dat doe je maar één keer.</p></details>
+      <details><summary data-i18n="q5">Ik vergat iets bij een duik die ik al met DiveDrop verstuurde</summary><p data-i18n="a5">Open de duik, tik op Gegevens aanpassen en vul aan wat ontbrak. De duik staat dan op Bijwerken. Tik op Werk bij in SSI en SSI werkt diezelfde duik bij: zelfde duiknummer, geen dubbel, en hij telt niet als gratis duik.</p></details>
+      <details><summary data-i18n="q6">Een verstuurde duik is nooit in MySSI aangekomen</summary><p data-i18n="a6">Deel de export opnieuw met DiveDrop en verstuur hem nog eens. Duiken die al in je logboek staan worden herkend en overgeslagen, er komt niets dubbel. Nog altijd niet te zien? Schrijf ons hieronder en voeg de export toe.</p></details>
+    </div>
+    <div class="faqgroup">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"></path></svg><span data-i18n="g_ios">Op iPhone</span></h3>
+      <details><summary data-i18n="i1q">DiveDrop staat niet in het deelmenu</summary><p data-i18n="i1a">Druk lang op de downloadlink in Mail en kies Deel…, dan DiveDrop. In Bestanden: lang drukken op het bestand en Deel kiezen. Staat de app er niet, tik dan op Meer en zet DiveDrop aan.</p></details>
+      <details><summary data-i18n="i2q">"Open met DiveDrop" opent mijn browser</summary><p data-i18n="i2a">Die knop in de mailvoorvertoning geeft een webadres aan iOS, en dat gaat naar de browser. Gebruik Deel… › DiveDrop; de app downloadt de export zelf.</p></details>
+      <details><summary data-i18n="i3q">Mijn aankoop wordt niet herkend op mijn andere iPhone</summary><p data-i18n="i3a">Open DiveDrop › Account › Aankoop herstellen, aangemeld met dezelfde Apple Account.</p></details>
+    </div>
+    <div class="faqgroup">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.14-.52.38.38 0 0 0-.52.14l-1.86 3.22a11.43 11.43 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.52-.14.38.38 0 0 0-.14.52L6.4 9.48A10.81 10.81 0 0 0 1 18h22a10.81 10.81 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 1.25-1.25A1.25 1.25 0 0 1 7 15.25zm10 0a1.25 1.25 0 1 1 1.25-1.25A1.25 1.25 0 0 1 17 15.25z"></path></svg><span data-i18n="g_and">Op Android</span></h3>
+      <details><summary data-i18n="n1q">Waar deel ik het bestand?</summary><p data-i18n="n1a">Open Bestanden, Gmail of Drive, druk lang op de export en kies Delen, dan DiveDrop. Op het bestand tikken en Openen met kiezen werkt ook.</p></details>
+      <details><summary data-i18n="n2q">Mijn aankoop wordt niet herkend</summary><p data-i18n="n2a">Open DiveDrop › Account › Aankoop herstellen, aangemeld met hetzelfde Google-account dat betaalde.</p></details>
+      <details><summary data-i18n="n3q">Loopt de Android-app achter op die van iPhone?</summary><p data-i18n="n3a">Nee. Allebei sturen ze exact dezelfde gegevens naar SSI, en dat wordt bij elke wijziging automatisch gecontroleerd.</p></details>
+    </div>
+  </div>
+  <p class="more" data-i18n="more">Vraag je je af of jouw duikcomputer erbij zit, of hoe SSI de duiken markeert? Dat staat op de <a href="../">DiveDrop-pagina</a> en in de <a href="../compatibility/">compatibiliteitslijst</a>.</p>
+
+  <h2 data-i18n="formtitle">Contacteer ons</h2>
+  <form name="divedrop-support" method="POST" action="/support/thanks/" data-netlify="true" netlify-honeypot="website" enctype="multipart/form-data">
+    <input type="hidden" name="form-name" value="divedrop-support">
+    <input type="hidden" name="language" id="langField" value="nl">
+    <p class="hp"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <label><span data-i18n="f_name">Naam</span><input type="text" name="name" required="" autocomplete="name"></label>
+    <label><span data-i18n="f_email">E-mail</span><input type="email" name="email" required="" autocomplete="email"></label>
+    <label><span data-i18n="f_platform">Welke app</span>
+      <select name="platform">
+        <option value="iphone">iPhone (iOS)</option>
+        <option value="android">Android</option>
+      </select>
+    </label>
+    <label><span data-i18n="f_device">Duikcomputer of app</span>
+      <select name="device">
+        <option value="oceanic-plus">Oceanic+ (Apple Watch)</option>
+        <option value="garmin">Garmin Descent</option>
+        <option value="suunto">Suunto</option>
+        <option value="shearwater">Shearwater</option>
+        <option value="uddf-other">UDDF (Subsurface, MacDive, Diving Log, …)</option>
+        <option value="other">Other / Autre / Andere</option>
+      </select>
+    </label>
+    <label><span data-i18n="f_topic">Onderwerp</span>
+      <select name="topic">
+        <option value="import" data-i18n="t_import">Import- of bestandsprobleem</option>
+        <option value="ssi" data-i18n="t_ssi">Versturen naar SSI</option>
+        <option value="purchase" data-i18n="t_purchase">Aankoop of herstellen</option>
+        <option value="feature" data-i18n="t_feature">Functiewens</option>
+        <option value="other" data-i18n="t_other">Iets anders</option>
+      </select>
+    </label>
+    <label><span data-i18n="f_message">Wat gebeurde er, stap voor stap?</span><textarea name="message" required=""></textarea></label>
+    <div class="field">
+      <span class="flabel" id="fileLabel" data-i18n="f_file">Exportbestand (optioneel)</span>
+      <div class="drop" id="drop">
+        <input type="file" name="export" id="fileIn" accept=".zip,.uddf,.fit,.xml" aria-labelledby="fileLabel" aria-describedby="fileHint">
+        <span class="drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg></span>
+        <span class="drop-main"><b data-i18n="drop_choose">Kies een bestand</b> <span class="drop-or" data-i18n="drop_or">of sleep het hierheen</span></span>
+        <small id="fileHint" data-i18n="f_filehint">De .zip, .uddf of .fit die het probleem gaf, max. 8 MB. Goed om te weten: een export bevat de datum en het uur van je duiken, en vaak de GPS-positie van je instapplek.</small>
+      </div>
+      <div class="chosen" id="chosen" hidden="">
+        <span class="drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span>
+        <span class="fmeta"><b id="fname"></b><small id="fsize"></small></span>
+        <button type="button" id="fclear" data-i18n-aria="drop_remove" aria-label="Bestand verwijderen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <p class="ferr" id="ferr" role="alert" hidden="" data-i18n="drop_big">Dit bestand is groter dan 8 MB, de limiet van dit formulier. Zip het eerst, of laat het weg en vermeld het in je bericht: we antwoorden met een andere manier om het te sturen.</p>
+    </div>
+    <button class="submit" type="submit" data-i18n="send">Verstuur</button>
+    <small data-i18n="privacy">We gebruiken wat je stuurt alleen om je te antwoorden. Bijgevoegde exports worden na afhandeling verwijderd. Meer in ons <a href="../../privacy/">privacybeleid</a>.</small>
+  </form>
+
+</main>
+<footer class="ddfoot"><div class="ddfoot-in"><div class="ddfoot-brand"><a class="ddfoot-logo" href="../"><img src="../../img/icon.png" alt="" width="34" height="34"><span>DiveDrop</span></a><p>De exports van je duikcomputer, rechtstreeks in je SSI-logboek. Voor iPhone en Android.</p><p class="ddfoot-stores"><a href="https://apps.apple.com/app/id6810127854">App Store</a><a href="https://play.google.com/store/apps/details?id=be.strategea.divedrop">Google Play</a></p></div><nav class="ddfoot-cols" aria-label="Voettekst"><div><p class="ddfoot-h">De app</p><ul><li><a href="../#download">Downloaden</a></li><li><a href="../changelog/">Wat is er nieuw</a></li><li><a href="../compatibility/">Compatibiliteit</a></li><li><a href="../press/">Perskit</a></li></ul></div><div><p class="ddfoot-h">Duikcomputers</p><ul><li><a href="../oceanic-plus/">Oceanic+ (Apple Watch)</a></li><li><a href="../garmin/">Garmin Descent</a></li><li><a href="../shearwater/">Shearwater</a></li><li><a href="../suunto/">Suunto</a></li><li><a href="../uddf/">Subsurface, MacDive, Diving Log</a></li></ul></div><div><p class="ddfoot-h">Hulp</p><ul><li><a href="./">Support</a></li><li><a href="mailto:support@divedrop.app">support@divedrop.app</a></li><li><a href="../../privacy/#nederlands">Privacybeleid</a></li></ul></div></nav></div><div class="ddfoot-bottom"><span>© 2026 DIEP CLOUD BV · Pannenhuisstraat 9, 8900 Ieper · btw BE 1038.498.133</span><span class="ddfoot-acc"><img src="../../img/ssi-logo.svg" alt="SSI" width="26" height="14"> SSI Accredited App Developer</span><span class="ddfoot-lang"><a href="../../support/" lang="en" hreflang="en">EN</a><a href="../../fr/support/" lang="fr" hreflang="fr">FR</a><a href="./" lang="nl" hreflang="nl" aria-current="page">NL</a></span><p class="ddfoot-note">Andere vermelde merknamen zijn eigendom van hun respectieve eigenaars.</p></div></footer>
+<script>
+const T = {
+ en: {title:"DiveDrop support", intro:"Something not working, or a dive computer you'd like to see supported? These answers apply to the iPhone and the Android app alike. Questions about one platform only are on the <a href=\"../\">DiveDrop page</a>. Still stuck? Write to us; we usually reply within two working days.",
+  faq:"Frequent questions",
+  g_all:"Both apps",
+  g_ios:"On iPhone",
+  g_and:"On Android",
+  q1:"A dive shows \"Seems to be in SSI\" but I don't see it in MySSI",
+  a1:"DiveDrop found a dive on the same day within 30 minutes with a similar depth or duration, most likely one you logged by hand. Tap the dive: if it really is a different dive, use Send to SSI anyway.",
+  q2:"Do I pay twice for iPhone and Android?",
+  a2:"Yes, if you want to use both. Apple and Google each keep their own purchases and neither can see the other's, so an unlock cannot carry across. Within one platform the purchase follows your account to every device you own.",
+  q3:"Nothing happens when I share a file",
+  a3:"Check that the file really is a .zip, .uddf or .fit and that it has finished downloading. If the app opens but finds no dives, send us the file with the form below. That is usually a format we have not seen yet, and it is the fastest way to get it supported.",
+  q4:"How do I link DiveDrop with SSI?",
+  a4:"Open DiveDrop › Account › Link with SSI. You sign in on SSI's own MySSI page and approve DiveDrop, so DiveDrop never sees your SSI password. You only do this once.",
+  q5:"I forgot something on a dive I already sent with DiveDrop",
+  a5:"Open the dive, tap Edit details and fill in what was missing. The dive is then marked Update. Tap Update in SSI and SSI updates that same dive: same dive number, no duplicate, and it doesn't use a free dive.",
+  q6:"A dive I sent never showed up in MySSI",
+  a6:"Share the export with DiveDrop again and send it once more. Dives that are already in your logbook are recognised and skipped, so nothing ends up twice. Still missing? Write to us below and attach the export.",
+  i1q:"DiveDrop doesn't appear in the share sheet",
+  i1a:"Long-press the download link in Mail and choose Share…, then DiveDrop. In Files, long-press the file and choose Share. If the app is missing there, tap More and switch DiveDrop on.",
+  i2q:"\"Open with DiveDrop\" opens my browser instead",
+  i2a:"That button in Mail's link preview hands a web address to iOS, which sends it to the browser. Use Share… › DiveDrop instead; it downloads the export itself.",
+  i3q:"My purchase isn't recognised on my other iPhone",
+  i3a:"Open DiveDrop › Account › Restore purchase while signed in to the same Apple Account.",
+  n1q:"Where do I share the file?",
+  n1a:"Open Files, Gmail or Drive, long-press the export and choose Share, then DiveDrop. Tapping the file and choosing Open with works too.",
+  n2q:"My purchase isn't recognised",
+  n2a:"Open DiveDrop › Account › Restore purchase, signed in with the same Google account that paid.",
+  n3q:"Is the Android app behind the iPhone one?",
+  n3a:"No. Both send exactly the same data to SSI, and that is checked automatically on every change.",
+  more:"Wondering whether your dive computer is covered, or how SSI marks the dives? Those are answered on the <a href=\"../\">DiveDrop page</a> and in the <a href=\"../compatibility/\">compatibility list</a>.",
+  formtitle:"Contact us", f_platform:"Which app", f_name:"Name", f_email:"Email", f_device:"Dive computer or app", f_topic:"Topic", f_message:"What happened, step by step?", f_file:"Export file (optional)", f_filehint:"The .zip, .uddf or .fit that caused the problem, max 8 MB. Good to know: an export holds the date and time of your dives, and often the GPS position where you went in.", drop_choose:"Choose a file", drop_or:"or drag it here", drop_remove:"Remove file", drop_big:"This file is larger than 8 MB, the limit for this form. Zip it first, or leave it out and mention it in your message: we'll reply with another way to send it.",
+  t_import:"Import or file problem", t_ssi:"Sending to SSI", t_purchase:"Purchase or restore", t_feature:"Feature request", t_other:"Other",
+  send:"Send", privacy:"We use what you send only to answer you. Attached exports are deleted once the case is closed. More in our <a href=\"../../privacy/\">privacy policy</a>.", changeloglink:"What's new", presslink:"Press", privacylink:"Privacy policy"},
+ fr: {title:"Support DiveDrop", intro:"Quelque chose ne fonctionne pas, ou vous voulez voir un ordinateur pris en charge ? Ces réponses valent autant pour l'app iPhone que pour Android. Les questions propres à une seule plateforme sont sur la <a href=\"../\">page DiveDrop</a>. Toujours bloqué ? Écrivez-nous ; nous répondons généralement sous deux jours ouvrés.",
+  faq:"Questions fréquentes",
+  g_all:"Les deux apps",
+  g_ios:"Sur iPhone",
+  g_and:"Sur Android",
+  q1:"Une plongée affiche « Semble déjà dans SSI » mais je ne la vois pas dans MySSI",
+  a1:"DiveDrop a trouvé le même jour une plongée à moins de 30 minutes avec une profondeur ou une durée similaire, probablement une saisie à la main. Touchez la plongée : si c'est vraiment une autre plongée, choisissez Envoyer quand même à SSI.",
+  q2:"Dois-je payer deux fois pour iPhone et Android ?",
+  a2:"Oui, si vous voulez utiliser les deux. Apple et Google gèrent chacun leurs achats sans se voir, un déblocage ne peut donc pas passer de l'un à l'autre. Au sein d'une plateforme, l'achat suit votre compte sur tous vos appareils.",
+  q3:"Rien ne se passe quand je partage un fichier",
+  a3:"Vérifiez qu'il s'agit bien d'un .zip, .uddf ou .fit et que le téléchargement est terminé. Si l'app s'ouvre sans trouver de plongées, envoyez-nous le fichier via le formulaire ci-dessous : c'est en général un format que nous n'avons pas encore vu, et c'est le plus rapide pour l'ajouter.",
+  q4:"Comment lier DiveDrop à SSI ?",
+  a4:"Ouvrez DiveDrop › Compte › Lier à SSI. Vous vous connectez sur la page MySSI de SSI et autorisez DiveDrop : DiveDrop ne voit donc jamais votre mot de passe SSI. Une seule fois suffit.",
+  q5:"J'ai oublié quelque chose sur une plongée déjà envoyée avec DiveDrop",
+  a5:"Ouvrez la plongée, touchez Modifier les détails et complétez ce qui manquait. La plongée passe en « À mettre à jour ». Touchez Mettre à jour dans SSI et SSI met à jour cette même plongée : même numéro, sans doublon, sans utiliser de plongée gratuite.",
+  q6:"Une plongée envoyée n'est jamais arrivée dans MySSI",
+  a6:"Partagez à nouveau l'export avec DiveDrop et renvoyez-la. Les plongées déjà dans votre carnet sont reconnues et ignorées, rien n'est doublé. Toujours absente ? Écrivez-nous ci-dessous en joignant l'export.",
+  i1q:"DiveDrop n'apparaît pas dans la feuille de partage",
+  i1a:"Faites un appui long sur le lien de téléchargement dans Mail et choisissez Partager…, puis DiveDrop. Dans Fichiers, appui long sur le fichier puis Partager. Si l'app n'y est pas, touchez Plus et activez DiveDrop.",
+  i2q:"« Ouvrir avec DiveDrop » ouvre mon navigateur",
+  i2a:"Ce bouton de l'aperçu de Mail transmet une adresse web à iOS, qui l'envoie au navigateur. Utilisez Partager… › DiveDrop ; l'app télécharge l'export elle-même.",
+  i3q:"Mon achat n'est pas reconnu sur mon autre iPhone",
+  i3a:"Ouvrez DiveDrop › Compte › Restaurer l'achat, connecté au même compte Apple.",
+  n1q:"Où est-ce que je partage le fichier ?",
+  n1a:"Ouvrez Fichiers, Gmail ou Drive, appui long sur l'export puis Partager, et choisissez DiveDrop. Toucher le fichier et choisir Ouvrir avec fonctionne aussi.",
+  n2q:"Mon achat n'est pas reconnu",
+  n2a:"Ouvrez DiveDrop › Compte › Restaurer l'achat, connecté avec le compte Google qui a payé.",
+  n3q:"L'app Android est-elle en retard sur celle d'iPhone ?",
+  n3a:"Non. Les deux envoient exactement les mêmes données à SSI, et c'est vérifié automatiquement à chaque changement.",
+  more:"Vous vous demandez si votre ordinateur est pris en charge, ou comment SSI marque les plongées ? C'est répondu sur la <a href=\"../\">page DiveDrop</a> et dans la <a href=\"../compatibility/\">liste de compatibilité</a>.",
+  formtitle:"Contactez-nous", f_platform:"Quelle app", f_name:"Nom", f_email:"E-mail", f_device:"Ordinateur ou app de plongée", f_topic:"Sujet", f_message:"Que s'est-il passé, étape par étape ?", f_file:"Fichier d'export (facultatif)", f_filehint:"Le .zip, .uddf ou .fit qui a posé problème, 8 Mo max. Bon à savoir : un export contient la date et l'heure de vos plongées, et souvent la position GPS de votre mise à l'eau.", drop_choose:"Choisir un fichier", drop_or:"ou le glisser ici", drop_remove:"Retirer le fichier", drop_big:"Ce fichier dépasse 8 Mo, la limite de ce formulaire. Compressez-le en .zip, ou laissez-le de côté et signalez-le dans votre message : nous vous répondrons avec un autre moyen de l'envoyer.",
+  t_import:"Problème d'import ou de fichier", t_ssi:"Envoi vers SSI", t_purchase:"Achat ou restauration", t_feature:"Demande de fonctionnalité", t_other:"Autre",
+  send:"Envoyer", privacy:"Nous utilisons ce que vous envoyez uniquement pour vous répondre. Les exports joints sont supprimés une fois le dossier clos. Plus de détails dans notre <a href=\"../../privacy/\">politique de confidentialité</a>.", changeloglink:"Nouveautés", presslink:"Presse", privacylink:"Politique de confidentialité"},
+ nl: {title:"DiveDrop-support", intro:"Werkt iets niet, of wil je een duikcomputer ondersteund zien? Deze antwoorden gelden voor de iPhone- en de Android-app allebei. Vragen over één platform staan op de <a href=\"../\">DiveDrop-pagina</a>. Kom je er niet uit? Schrijf ons; we antwoorden meestal binnen twee werkdagen.",
+  faq:"Veelgestelde vragen",
+  g_all:"Beide apps",
+  g_ios:"Op iPhone",
+  g_and:"Op Android",
+  q1:"Een duik staat op \"Lijkt al in SSI\" maar ik zie hem niet in MySSI",
+  a1:"DiveDrop vond op dezelfde dag een duik binnen 30 minuten met een gelijkaardige diepte of duur, waarschijnlijk een die je manueel logde. Tik op de duik: is het echt een andere duik, kies dan Toch versturen naar SSI.",
+  q2:"Betaal ik twee keer voor iPhone en Android?",
+  a2:"Ja, als je allebei wil gebruiken. Apple en Google houden elk hun eigen aankopen bij en zien die van de ander niet, dus een ontgrendeling kan niet mee. Binnen één platform volgt de aankoop je account naar al je toestellen.",
+  q3:"Er gebeurt niets als ik een bestand deel",
+  a3:"Kijk na of het echt een .zip, .uddf of .fit is en of de download klaar is. Opent de app wel maar vindt hij geen duiken, stuur het bestand dan via het formulier hieronder. Meestal is het een formaat dat we nog niet zagen, en zo krijgen we het het snelst ondersteund.",
+  q4:"Hoe koppel ik DiveDrop met SSI?",
+  a4:"Open DiveDrop › Account › Koppel met SSI. Je meldt je aan op de MySSI-pagina van SSI en geeft DiveDrop toegang, dus DiveDrop ziet je SSI-wachtwoord nooit. Dat doe je maar één keer.",
+  q5:"Ik vergat iets bij een duik die ik al met DiveDrop verstuurde",
+  a5:"Open de duik, tik op Gegevens aanpassen en vul aan wat ontbrak. De duik staat dan op Bijwerken. Tik op Werk bij in SSI en SSI werkt diezelfde duik bij: zelfde duiknummer, geen dubbel, en hij telt niet als gratis duik.",
+  q6:"Een verstuurde duik is nooit in MySSI aangekomen",
+  a6:"Deel de export opnieuw met DiveDrop en verstuur hem nog eens. Duiken die al in je logboek staan worden herkend en overgeslagen, er komt niets dubbel. Nog altijd niet te zien? Schrijf ons hieronder en voeg de export toe.",
+  i1q:"DiveDrop staat niet in het deelmenu",
+  i1a:"Druk lang op de downloadlink in Mail en kies Deel…, dan DiveDrop. In Bestanden: lang drukken op het bestand en Deel kiezen. Staat de app er niet, tik dan op Meer en zet DiveDrop aan.",
+  i2q:"\"Open met DiveDrop\" opent mijn browser",
+  i2a:"Die knop in de mailvoorvertoning geeft een webadres aan iOS, en dat gaat naar de browser. Gebruik Deel… › DiveDrop; de app downloadt de export zelf.",
+  i3q:"Mijn aankoop wordt niet herkend op mijn andere iPhone",
+  i3a:"Open DiveDrop › Account › Aankoop herstellen, aangemeld met dezelfde Apple Account.",
+  n1q:"Waar deel ik het bestand?",
+  n1a:"Open Bestanden, Gmail of Drive, druk lang op de export en kies Delen, dan DiveDrop. Op het bestand tikken en Openen met kiezen werkt ook.",
+  n2q:"Mijn aankoop wordt niet herkend",
+  n2a:"Open DiveDrop › Account › Aankoop herstellen, aangemeld met hetzelfde Google-account dat betaalde.",
+  n3q:"Loopt de Android-app achter op die van iPhone?",
+  n3a:"Nee. Allebei sturen ze exact dezelfde gegevens naar SSI, en dat wordt bij elke wijziging automatisch gecontroleerd.",
+  more:"Vraag je je af of jouw duikcomputer erbij zit, of hoe SSI de duiken markeert? Dat staat op de <a href=\"../\">DiveDrop-pagina</a> en in de <a href=\"../compatibility/\">compatibiliteitslijst</a>.",
+  formtitle:"Contacteer ons", f_platform:"Welke app", f_name:"Naam", f_email:"E-mail", f_device:"Duikcomputer of app", f_topic:"Onderwerp", f_message:"Wat gebeurde er, stap voor stap?", f_file:"Exportbestand (optioneel)", f_filehint:"De .zip, .uddf of .fit die het probleem gaf, max. 8 MB. Goed om te weten: een export bevat de datum en het uur van je duiken, en vaak de GPS-positie van je instapplek.", drop_choose:"Kies een bestand", drop_or:"of sleep het hierheen", drop_remove:"Bestand verwijderen", drop_big:"Dit bestand is groter dan 8 MB, de limiet van dit formulier. Zip het eerst, of laat het weg en vermeld het in je bericht: we antwoorden met een andere manier om het te sturen.",
+  t_import:"Import- of bestandsprobleem", t_ssi:"Versturen naar SSI", t_purchase:"Aankoop of herstellen", t_feature:"Functiewens", t_other:"Iets anders",
+  send:"Verstuur", privacy:"We gebruiken wat je stuurt alleen om je te antwoorden. Bijgevoegde exports worden na afhandeling verwijderd. Meer in ons <a href=\"../../privacy/\">privacybeleid</a>.", changeloglink:"Wat is er nieuw", presslink:"Pers", privacylink:"Privacybeleid"}
+};
+function apply(lang){
+  const t = T[lang] || T.en; document.documentElement.lang = lang;
+  // Only these carry our own markup (links); everything else is inserted as plain text.
+  const html = new Set(['intro', 'more', 'privacy']);
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = t[el.dataset.i18n] ?? '';
+    if (html.has(el.dataset.i18n)) el.innerHTML = v; else el.textContent = v;
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nAria] || ''));
+  document.getElementById('langField').value = lang;
+  showFile();
+}
+
+// Upload field: the real file input covers the drop zone, so clicking and dropping both work natively.
+const fileIn = document.getElementById('fileIn'), drop = document.getElementById('drop');
+const MAX = 8 * 1024 * 1024;
+function fmtSize(b) {
+  const lang = document.documentElement.lang, [kb, mb] = lang === 'fr' ? ['Ko', 'Mo'] : ['KB', 'MB'];
+  const n = (v, d) => v.toLocaleString(lang, { maximumFractionDigits: d });
+  return b < 1024 * 1024 ? n(Math.max(1, Math.round(b / 1024)), 0) + ' ' + kb : n(b / 1048576, 1) + ' ' + mb;
+}
+function showFile() {
+  const f = fileIn.files && fileIn.files[0];
+  const tooBig = !!f && f.size > MAX;
+  document.getElementById('ferr').hidden = !tooBig;
+  if (tooBig) fileIn.value = '';
+  const ok = !!f && !tooBig;
+  drop.hidden = ok;
+  document.getElementById('chosen').hidden = !ok;
+  if (ok) {
+    document.getElementById('fname').textContent = f.name;
+    document.getElementById('fsize').textContent = fmtSize(f.size);
+  }
+}
+fileIn.addEventListener('change', showFile);
+['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, () => drop.classList.add('over')));
+['dragleave', 'drop'].forEach(e => drop.addEventListener(e, () => drop.classList.remove('over')));
+document.getElementById('fclear').addEventListener('click', () => {
+  fileIn.value = ''; document.getElementById('ferr').hidden = true; showFile(); fileIn.focus();
+});
+// Each language has its own address (/, /fr/, /nl/); the page's <html lang> says which one this is.
+apply(document.documentElement.lang || 'en');
+</script>
+</body></html>
